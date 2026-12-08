@@ -34,6 +34,7 @@ class TlsTransportTest(unittest.TestCase):
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
         cls.pin = hashlib.sha256(ssl.PEM_cert_to_DER_cert(cert.read_text())).digest()
         cls.ssl = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        cls.ssl.num_tickets = 0
         cls.ssl.load_cert_chain(cert, key)
 
     @contextmanager
@@ -67,6 +68,15 @@ class TlsTransportTest(unittest.TestCase):
                 thread.join(6)
                 self.assertFalse(thread.is_alive())
                 self.assertFalse(errors, errors)
+
+    def test_capture_is_unverified_and_sends_no_http(self):
+        from webos.transport import capture_certificate
+
+        with self.https_fixture() as received:
+            result = capture_certificate(LOOPBACK)
+        self.assertEqual(received, [b""])
+        self.assertEqual(result, {"sha256": self.pin.hex(), "status": "observed_unverified",
+                                  "leaf_class": "uniqueness_unknown"})
 
     def test_bad_certificate_is_rejected_before_upgrade_or_ssap(self):
         with self.https_fixture() as received:

@@ -18,7 +18,7 @@ Vor jedem realen Test Profil, Einverständnis, getestete Operationen, erreichbar
 
 ### Phase-2-Zwischenabnahme
 
-Der reale Adapter der Zwischenabnahme sendet nur zwei Vorregistrierungsnachrichten. Das synthetische Gegenstück verifiziert dieselbe Zustandsauswertung. Tests zu hypothetischen App-/Dienstlisten und spätere verschärfte Hardwareabnahmen gehören zu einem eigenen geprüften Adapter. Mit CPython 3.12 bestanden 16 Diagnosetests, einschließlich drei TLS-Integrationstests ausschließlich über Loopback. Ohne optionales Transportpaket bestanden die dreizehn davon unabhängigen Tests. Diese Ergebnisse lassen keine Aussage zur tatsächlichen Firmware oder zu den Rechten auf dem Referenz-TV zu. [Abfragen, Risiken und Testaufruf](DIAGNOSIS.md)
+Die minimale Sitzung und der optionale Paarungsweg werden mit synthetischen Antworten geprüft. Die Fixtures decken Ausbleiben des sichtbaren Prompts, abgebrochene Zustimmung, widersprüchliche Firmware, gefilterte Berichte und die feste Rechte- und Nachrichtenliste ab. Lokale TLS-Tests prüfen die reine Zertifikatsaufnahme, Abbruch vor dem Upgrade bei falschem Pin, verweigerte Weiterleitungen und den begrenzten Vorregistrierungsweg. Die eigenständige webOS-CI unter [.github/workflows/webos.yml](../.github/workflows/webos.yml) verwendet Loopback. Die tatsächliche Firmware und die Rechte auf dem Referenz-TV bleiben ungeprüft. [Abfragen, Risiken und Testaufruf](DIAGNOSIS.md)
 
 ## Spätere Hardwareabnahme
 

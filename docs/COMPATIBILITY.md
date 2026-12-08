@@ -31,7 +31,7 @@ Belege und Versionspins stehen in [Recherche](RESEARCH.md). Ähnliche Hardware m
 
 ## Inventarmatrix für Phase 2
 
-Für die Zwischenabnahme sind die tatsächlichen Abfragen enger gefasst als die möglichen späteren Zugänge in dieser Tabelle. Der Adapter nutzt nur SSAP-Hello und Systeminfo vor Registrierung. Rechte, Firmware und Funktionsumfang des Ziel-TVs bleiben unbestätigt. [Implementierter Umfang](DIAGNOSIS.md)
+Für die Zwischenabnahme sind die tatsächlichen Abfragen enger gefasst als die möglichen späteren Zugänge in dieser Tabelle. Die minimale Zugriffsstufe nutzt nur SSAP-Hello und Systeminfo vor Registrierung. Der erweiterte Modus ist ausschließlich als separat freizugebender Paarungsweg vorbereitet. Rechte, Firmware und Funktionsumfang des Ziel-TVs bleiben unbestätigt. [Implementierter Umfang](DIAGNOSIS.md)
 
 | Feld | Niedrigste plausible Quelle | Grenze |
 | --- | --- | --- |

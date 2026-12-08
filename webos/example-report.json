@@ -18,6 +18,7 @@
     "device_validated": false
   },
   "conflicts": [],
+  "warnings": [],
   "queries": [
     {
       "id": "hello",
@@ -35,6 +36,12 @@
       "scope": "get_sys_info",
       "status": "observed",
       "value": "OLED48C43LA"
+    },
+    {
+      "field": "market",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
     },
     {
       "field": "hardware_platform",
@@ -91,6 +98,24 @@
     },
     {
       "field": "available_interfaces",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "ssap_service_inventory",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "ssap_hdmi_ports",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "energy_saving",
       "source": "none",
       "scope": "outside_session",
       "status": "not_queried"

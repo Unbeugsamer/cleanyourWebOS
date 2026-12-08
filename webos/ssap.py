@@ -4,7 +4,7 @@ import json
 import re
 from dataclasses import dataclass
 
-from .inventory import InvalidInput, Observation, normalize, parse_json
+from .inventory import MAX_JSON_BYTES, InvalidInput, MODEL, Observation, normalize, parse_json
 
 REPLY_TIMEOUT = 4
 
@@ -33,11 +33,11 @@ class ProtocolError(Exception):
     """Unusable SSAP response."""
 
 
-def reply(query, text):
+def reply(query, text, *, max_bytes=MAX_JSON_BYTES):
     if not isinstance(text, str):
         raise ProtocolError
     try:
-        data = parse_json(text.encode("utf-8"))
+        data = parse_json(text.encode("utf-8"), max_bytes=max_bytes)
     except (InvalidInput, UnicodeError):
         raise ProtocolError from None
     if not isinstance(data, dict):
@@ -69,7 +69,7 @@ def reply(query, text):
     return "answered", payload
 
 
-def collect(exchange, progress, *, source="ssap"):
+def collect(exchange, progress, *, source="ssap", detail=None):
     """Exchange at most two messages and stop after the first unsuccessful query."""
     observations = [Observation("ssap_interface", source, "tls_websocket", "observed", True)]
     history = []
@@ -87,7 +87,10 @@ def collect(exchange, progress, *, source="ssap"):
 
         history.append({"id": query.name, "status": status})
         for key, field in query.fields:
-            value = normalize(field, payload.get(key))
+            raw = payload.get(key)
+            value = normalize(field, raw)
+            if detail is not None and field == "model" and value and MODEL.fullmatch(raw) and "." in raw:
+                detail["model_variant"] = raw
             field_status = status
             if status == "answered":
                 field_status = "observed" if value is not None else (

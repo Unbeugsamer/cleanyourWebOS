@@ -9,11 +9,13 @@ from datetime import datetime, timezone
 from .profiles import REFERENCE_PROFILES
 
 MAX_JSON_BYTES = 16_384
+MAX_PAIRED_JSON_BYTES = 262_144
 
 # Manual values are limited to public identifiers, bounded counts and checkboxes.
 # None means the field is outside the manual input contract.
 FIELDS = {
     "model": "model",
+    "market": "market",
     "hardware_platform": "board",
     "firmware": "version",
     "webos_marketing": "marketing",
@@ -23,6 +25,9 @@ FIELDS = {
     "ssap_interface": None,
     "system_info_read_access": None,
     "available_interfaces": None,
+    "ssap_service_inventory": None,
+    "ssap_hdmi_ports": None,
+    "energy_saving": None,
     "other_permissions": None,
     "visible_app_count": "count",
     "installed_apps": None,
@@ -63,7 +68,7 @@ class InvalidInput(ValueError):
     """Report input is invalid. The exception contains only diagnostic constants."""
 
 
-def parse_json(raw):
+def parse_json(raw, *, max_bytes=MAX_JSON_BYTES):
     """Decode bounded JSON and reject ambiguous keys and non-JSON numbers."""
     def object_pairs(pairs):
         result = dict(pairs)
@@ -80,7 +85,7 @@ def parse_json(raw):
             raise ValueError
         return number
 
-    if len(raw) > MAX_JSON_BYTES:
+    if len(raw) > max_bytes:
         raise InvalidInput("JSON überschreitet das Größenlimit.")
     try:
         # Force UTF-8 rather than letting json infer a different byte encoding.
@@ -121,6 +126,8 @@ def normalize(field, value):
         return match[1] if match else None
     if kind == "board":
         return value if BOARD.fullmatch(value) else None
+    if kind == "market":
+        return value if re.fullmatch(r"[A-Z]{2}", value) else None
     if kind == "marketing":
         return value if re.fullmatch(r"[0-9]{2}", value) else None
     if kind == "version":
@@ -173,8 +180,17 @@ def make_report(mode, observations, *, queries=(), session="offline"):
         if not rows:
             rows.append(Observation(field, "none", "outside_session", "not_queried"))
 
+    warnings = []
+    release = facts.get("webos_release")
+    expected = {"9": "24", "10": "25", "11": "26"}.get(release.split(".")[0]) if release else None
+    if expected and facts.get("webos_marketing") not in (None, expected):
+        warnings.append("release_marketing_mismatch")
+
     identity = (facts.get("model"), facts.get("firmware"))
     candidate = REFERENCE_PROFILES.get(identity)
+    market = facts.get("market")
+    if candidate and market and market not in (candidate.reference_market, "DE"):
+        warnings.append("reference_market_unconfirmed")
     if {"model", "firmware"}.intersection(conflicts):
         profile_status = "conflicting_identity"
     elif None in identity:
@@ -190,6 +206,7 @@ def make_report(mode, observations, *, queries=(), session="offline"):
         "profile": {"status": profile_status, "candidate": candidate.as_dict() if candidate else None,
                     "device_validated": False},
         "conflicts": conflicts,
+        "warnings": warnings,
         "queries": list(queries),
         "observations": [row.as_dict() for rows in by_field.values() for row in rows],
     }
