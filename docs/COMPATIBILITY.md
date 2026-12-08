@@ -31,6 +31,8 @@ Belege und Versionspins stehen in [Recherche](RESEARCH.md). Ähnliche Hardware m
 
 ## Inventarmatrix für Phase 2
 
+Für die Zwischenabnahme sind die tatsächlichen Abfragen enger gefasst als die möglichen späteren Zugänge in dieser Tabelle. Der Adapter nutzt nur SSAP-Hello und Systeminfo vor Registrierung. Rechte, Firmware und Funktionsumfang des Ziel-TVs bleiben unbestätigt. [Implementierter Umfang](DIAGNOSIS.md)
+
 | Feld | Niedrigste plausible Quelle | Grenze |
 | --- | --- | --- |
 | Modell, Firmware, webOS, SDK/Build | Systeminfo im LG-Menü, manuell. Optionale SSAP-Identitätsabfragen, später getrenntes ares. | Quellen vergleichen. Anfragen für System- und Softwareinfo können unabhängig abgelehnt werden. |

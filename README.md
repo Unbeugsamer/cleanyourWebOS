@@ -4,7 +4,7 @@ Dieser Fork untersucht ein lokales, reversibles Werkzeug zur Bestandsaufnahme un
 
 ## Entwicklungsstand
 
-Phase 1 dokumentiert Machbarkeit, Architektur und Sicherheit. **Es gibt noch keine einsatzfähige webOS-Debloat-Anwendung.** Die nächste Phase ist erst nach ausdrücklicher Freigabe zulässig.
+Phase 2 steht an der Zwischenabnahme für ein lokal ausführbares Read-only-Diagnosewerkzeug. **Es gibt noch keine einsatzfähige webOS-Debloat-Anwendung.** Jede reale Geräteverbindung braucht eine gesonderte Freigabe. [Diagnose und CachyOS-Anleitung](docs/DIAGNOSIS.md)
 
 Referenzgerät ist der LG OLED48C43LA (C4, Modelljahr 2024, Deutschland/EU) mit der angegebenen Firmware 43.21.96. Verwaltungsplattform ist CachyOS mit KDE Plasma. Die webOS-Version und die Kompatibilität sind am Zielgerät unbestätigt. [Kompatibilität](docs/COMPATIBILITY.md)
 

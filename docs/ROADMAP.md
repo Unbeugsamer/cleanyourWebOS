@@ -14,8 +14,8 @@ Jeder Phasenbeginn und jede reale Geräteverbindung braucht eine eigene ausdrüc
 | 8 · Optionale Experimente | ZRAM, Speicher/Swap und gegebenenfalls separater alternativer Launcher auf geeigneter Testhardware. Kein Einfluss auf den Kern. |
 | 9 · Stabilisierung und Veröffentlichung | Sicherheitsreview, wiederholbare Builds, SBOM, Regression und eng definierte Zielgerätefreigaben. |
 
-## Konkreter Vorschlag für Phase 2
+## Zwischenabnahme in Phase 2
 
-Wenn freigegeben, einen isolierten Bereich `webos/` mit Python-CLI, Beobachtungsmodell, Offline-Bericht und synthetischem SSAP-Gegenstück beginnen. Testfälle bilden die drei Marketingversionen, eine unbekannte Firmware, fehlenden Zugriff, geschützte Antworten, widersprüchliche Versionsdaten und einen Wechsel der TLS-Identität ab. In Version 1 des Inventars sind Modell/Firmware/WebOS, SSAP-Fähigkeiten, App-Startpunkte/App-Umfang und HDMI-Eingänge im Fokus. Für nicht zugängliche Daten konkrete Status melden. Keine Abos, Installationsfunktion, Root, Routeränderungen oder Geräte-Schreibbefehle.
+Der erste Stand unter `webos/` liefert einen Offline-Bericht und einen auf zwei Vorregistrierungsabfragen begrenzten SSAP-Adapter. Die Zwischenabnahme umfasst die dokumentierte Allowlist, Datenschutzprüfung, synthetische Tests und einen Beispielbericht. [Diagnosewerkzeug](DIAGNOSIS.md)
 
-Den echten Adapter erst nach Vergleich gepflegter WebSocket-Bibliotheken für Verifikation, minimale Rechte und Offline-Verhalten auswählen. Wenn der Nutzer eine Hardwareprüfung separat freigibt, zunächst nur die TV-Version im Originalmenü ablesen und den benötigten Zugriff im getrennten WLAN klären. Der Phase-2-Abschluss kann vollständig simuliert sein. Eine Pairing-Registrierung braucht eine eigenständige Freigabe. [Architektur](ARCHITECTURE.md) · [Abnahme](TEST-STRATEGY.md)
+Nach gesonderter Freigabe kann der Nutzer das Werkzeug lokal auf den vorhandenen Gerätezugängen ausführen. Erst anhand des bereinigten Berichts die Kompatibilitätsmatrix nachschärfen, Annahmen überprüfen und realistischere Testprofile ableiten. Eine Pairing-Registrierung braucht eine eigenständige Freigabe und liegt außerhalb dieses Werkzeugs. [Architektur](ARCHITECTURE.md) · [Abnahme](TEST-STRATEGY.md)

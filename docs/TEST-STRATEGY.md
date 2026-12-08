@@ -16,6 +16,10 @@ Dokumente gegen Auftrag, belegte Versionen, Lizenztexte, Widersprüche, erlaubte
 
 Vor jedem realen Test Profil, Einverständnis, getestete Operationen, erreichbare unabhängige Rücknahme, Abbruchkriterien und Verantwortlichen festhalten. Negativfälle erst offline; danach geeignete Testumgebung oder freigegebenes Ersatzgerät. Ein CI-Grün, eine Demo oder die Bestätigung eines fremden Modells ist keine Freigabe am Ziel-TV.
 
+### Phase-2-Zwischenabnahme
+
+Der reale Adapter der Zwischenabnahme sendet nur zwei Vorregistrierungsnachrichten. Das synthetische Gegenstück verifiziert dieselbe Zustandsauswertung. Tests zu hypothetischen App-/Dienstlisten und spätere verschärfte Hardwareabnahmen gehören zu einem eigenen geprüften Adapter. Mit CPython 3.12 bestanden 16 Diagnosetests, einschließlich drei TLS-Integrationstests ausschließlich über Loopback. Ohne optionales Transportpaket bestanden die dreizehn davon unabhängigen Tests. Diese Ergebnisse lassen keine Aussage zur tatsächlichen Firmware oder zu den Rechten auf dem Referenz-TV zu. [Abfragen, Risiken und Testaufruf](DIAGNOSIS.md)
+
 ## Spätere Hardwareabnahme
 
 - Originalzustand und Rücknahme am Gerät ablesen. Geänderte Funktion einzeln aktivieren, frisch rücklesen und rückgängig machen. Prüfe Kaltstart, Neustart, aktiven Standby, längeren Standby, Aufwecken per physischer Fernbedienung und HDMI-CEC. Virtuelle Tasteneingabe ersetzt die physische Taste hier nicht.
