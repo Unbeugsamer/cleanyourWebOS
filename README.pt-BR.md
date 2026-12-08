@@ -511,7 +511,7 @@ Em 20 de novembro, eram 59 mil estrelas e 7,8 mil forks. As listas agora abrange
 
 A contribuição mais útil é a lista de remoção de aplicativos da sua TV. Assim, a próxima pessoa com o mesmo
 modelo não precisará descobrir tudo novamente. [CONTRIBUTING.md](CONTRIBUTING.md) explica o formato e os
-testes solicitados. Se você for contribuir usando um agente de programação, [AGENTS.md](ANDROID-AGENTS.md) apresenta
+testes solicitados. Se você for contribuir usando um agente de programação, [ANDROID-AGENTS.md](ANDROID-AGENTS.md) apresenta
 as mesmas regras para ele.
 
 | Como ajudar | O que significa |

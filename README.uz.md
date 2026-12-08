@@ -487,7 +487,7 @@ qamrab oladi. Matbuotdagi aks: 621 maqola (59 mamlakatdan) va YouTube hamda Bili
 
 Eng foydali hissa — televizoringizning tozalash roʻyxati; shunday qilib shu modelga ega keyingi kishi uni
 qayta kashf qilishi shart emas. Format va soʻragan sinovlarimiz [CONTRIBUTING.md](CONTRIBUTING.md) da.
-Kodlash agenti orqali hissa qoʻshyapsizmi? [AGENTS.md](ANDROID-AGENTS.md) unga xuddi shu qoidalarni beradi.
+Kodlash agenti orqali hissa qoʻshyapsizmi? [ANDROID-AGENTS.md](ANDROID-AGENTS.md) unga xuddi shu qoidalarni beradi.
 
 | Qanday yordam | Nima anglatadi |
 |---|---|

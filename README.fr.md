@@ -554,7 +554,7 @@ couvrent désormais 537 modèles de téléviseurs de 147 marques. La couverture 
 
 La contribution la plus utile est la liste de nettoyage de votre téléviseur, pour que la prochaine personne qui a ce
 modèle n'ait pas à tout redécouvrir. [CONTRIBUTING.md](CONTRIBUTING.md) décrit le format et les tests que nous
-demandons. Vous contribuez par l'intermédiaire d'un agent de code ? [AGENTS.md](ANDROID-AGENTS.md) lui donne les mêmes règles.
+demandons. Vous contribuez par l'intermédiaire d'un agent de code ? [ANDROID-AGENTS.md](ANDROID-AGENTS.md) lui donne les mêmes règles.
 
 | Comment aider | Ce que cela signifie |
 |---|---|

@@ -1074,7 +1074,7 @@ Bouw de APK met het script van één regel; dat duurt ongeveer een minuut en je 
 <a id="contributing"></a>
 ## Bijdragen
 
-De nuttigste bijdrage is de opschoonlijst voor jouw tv, zodat de volgende gebruiker met dat model het wiel niet opnieuw hoeft uit te vinden. In [CONTRIBUTING.md](CONTRIBUTING.md) staan het vereiste formaat en de tests. Werk je met een codeeragent? [AGENTS.md](ANDROID-AGENTS.md) bevat dezelfde regels.
+De nuttigste bijdrage is de opschoonlijst voor jouw tv, zodat de volgende gebruiker met dat model het wiel niet opnieuw hoeft uit te vinden. In [CONTRIBUTING.md](CONTRIBUTING.md) staan het vereiste formaat en de tests. Werk je met een codeeragent? [ANDROID-AGENTS.md](ANDROID-AGENTS.md) bevat dezelfde regels.
 
 | Hoe je kunt helpen | Wat dit inhoudt |
 |---|---|

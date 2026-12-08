@@ -380,7 +380,7 @@ Dos semanas más tarde, el proyecto se convirtió en el repositorio n.º 1 en te
 
 ## Cómo contribuir
 
-La contribución más valiosa es la lista de limpieza de aplicaciones de tu televisor. De ese modo, la siguiente persona con tu mismo modelo no tendrá que averiguar todo desde cero. [CONTRIBUTING.md](CONTRIBUTING.md) expone el formato y las comprobaciones requeridas. Si colaboras mediante un asistente de programación, [AGENTS.md](ANDROID-AGENTS.md) describe las mismas directrices para él.
+La contribución más valiosa es la lista de limpieza de aplicaciones de tu televisor. De ese modo, la siguiente persona con tu mismo modelo no tendrá que averiguar todo desde cero. [CONTRIBUTING.md](CONTRIBUTING.md) expone el formato y las comprobaciones requeridas. Si colaboras mediante un asistente de programación, [ANDROID-AGENTS.md](ANDROID-AGENTS.md) describe las mismas directrices para él.
 
 | Cómo ayudar | Qué significa |
 |---|---|

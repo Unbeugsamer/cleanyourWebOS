@@ -185,7 +185,7 @@ tools/disable.sh examples/xiaomi-mi-tv-4a/debloat.txt
 
 最後一批停用後，重新開機前先等待約 15 秒讓套件狀態寫入；重啟後以 `pm list packages -d` 比對實際停用的套件。若韌體重新啟用了某些套件，依操作提示詞檢查，不要反覆嘗試停用。
 
-不要停用電視與輸入服務、遙控器和藍牙配對、螢幕鍵盤、Play 商店、Play 服務或 Android 核心套件。核心套件包含 `com.android.sdksandbox` 與 `com.android.location.fused`；停用工具會拒絕包含這些受保護套件的清單。不要啟動工廠或測試應用程式；完整保護規則以 [`PROMPT.md`](PROMPT.md) 和 [`AGENTS.md`](ANDROID-AGENTS.md) 為準。
+不要停用電視與輸入服務、遙控器和藍牙配對、螢幕鍵盤、Play 商店、Play 服務或 Android 核心套件。核心套件包含 `com.android.sdksandbox` 與 `com.android.location.fused`；停用工具會拒絕包含這些受保護套件的清單。不要啟動工廠或測試應用程式；完整保護規則以 [`PROMPT.md`](PROMPT.md) 和 [`ANDROID-AGENTS.md`](ANDROID-AGENTS.md) 為準。
 
 ### 3. 編譯並安裝啟動器
 
@@ -412,7 +412,7 @@ Google TV 可檢查廣告個人化、位置、使用情況與診斷、持續掃�
 
 ## 參與貢獻
 
-歡迎提交經過實機驗證的清理清單、啟動器改進、文件翻譯與主題。提交前請閱讀 [`CONTRIBUTING.md`](CONTRIBUTING.md) 和[注意事項](docs/DOS-AND-DONTS.md)，每個 PR 保持單一主題並說明驗證範圍。使用程式開發助理時，請讓它遵循 [`AGENTS.md`](ANDROID-AGENTS.md)。
+歡迎提交經過實機驗證的清理清單、啟動器改進、文件翻譯與主題。提交前請閱讀 [`CONTRIBUTING.md`](CONTRIBUTING.md) 和[注意事項](docs/DOS-AND-DONTS.md)，每個 PR 保持單一主題並說明驗證範圍。使用程式開發助理時，請讓它遵循 [`ANDROID-AGENTS.md`](ANDROID-AGENTS.md)。
 
 主題放在 [`themes/`](themes/README.md)，獨立的模組卡片應用程式放在 [`addons/`](addons/README.md)。不同設計的啟動器、平台移植或大型衍生專案，請在自己的儲存庫開發，再登錄到 [`SHOWCASE.md`](SHOWCASE.md)。
 

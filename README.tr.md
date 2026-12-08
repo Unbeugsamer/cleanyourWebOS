@@ -549,7 +549,7 @@ içinde (rakamlar 6 Aralık 2026 itibarıyla).
 
 En faydalı katkı, TV'nizin temizlik listesidir; böylece aynı modele sahip bir sonraki kişi onu yeniden keşfetmek
 zorunda kalmaz. Biçim ve istediğimiz testler [CONTRIBUTING.md](CONTRIBUTING.md) içinde.
-Bir kodlama asistanı aracılığıyla mı katkıda bulunuyorsunuz? [AGENTS.md](ANDROID-AGENTS.md) ona aynı kuralları verir.
+Bir kodlama asistanı aracılığıyla mı katkıda bulunuyorsunuz? [ANDROID-AGENTS.md](ANDROID-AGENTS.md) ona aynı kuralları verir.
 
 | Nasıl yardım edilir | Ne anlama gelir |
 |---|---|

@@ -451,7 +451,7 @@ Die Berichterstattung: 621 Artikel aus 59 Ländern und 944 Videos auf YouTube un
 
 Der nützlichste Beitrag ist die Debloat-Liste deines Fernsehers, damit die nächste Person mit diesem Modell
 sie nicht neu entdecken muss. [CONTRIBUTING.md](CONTRIBUTING.md) hat das Format und die Prüfung, um die wir bitten.
-Du arbeitest über einen Coding-Agenten mit? [AGENTS.md](ANDROID-AGENTS.md) gibt ihm dieselben Regeln.
+Du arbeitest über einen Coding-Agenten mit? [ANDROID-AGENTS.md](ANDROID-AGENTS.md) gibt ihm dieselben Regeln.
 
 | Wie helfen | Was das heißt |
 |---|---|
