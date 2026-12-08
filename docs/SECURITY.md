@@ -1,0 +1,24 @@
+# Sicherheitsarchitektur des webOS-Ports
+
+## Freigaberegel
+
+Jede Mutation startet gesperrt. Eine künftig erlaubte Operation besitzt eine feste ID und Schema-Revision, geprüfte Quellreferenzen und Adapterrevision, ein exaktes freigegebenes Profil, eine Abhängigkeitsprüfung, dokumentierten Nutzen und Risiko, validierte Vorbedingungen, eine deterministische inverse Operation oder einen gleichwertig geprüften manuellen Rückweg, eine Erfolgskontrolle und einen Nachweis, dass der Rückweg erreichbar bleibt. Die Freigabe bindet Gerät, Firmware, konkreten Plan, beobachteten Vorzustand, Sollzustand und Ablaufzeit. Beim Bestätigen und unmittelbar vor Anwendung wird erneut geprüft. Bei Drift oder nicht eindeutigem Readback endet die Ausführung in einem sichtbar offenen Zustand. [Recovery](RECOVERY.md)
+
+Bedienhilfen und Read-only-Adapter dürfen keine Schreiboperation anfordern. Die Paarung ist eine sichtbare Einrichtung des Zugangs und kann einen Schlüssel auf dem TV registrieren. Sie braucht eine eigene Einwilligung, selbst wenn alle nachfolgenden Geräteabfragen lesend sind. Nur vorhandene autorisierte Paarung oder Simulation nutzen, bis der Nutzer eine reale Paarung ausdrücklich erlaubt. Keine stille Neu-Paarung. Für ein nicht verifizierbares selbstsigniertes Zertifikat kontrollierte Erstbindung im isolierten Segment mit sichtbarer Bestätigung und Pinning nach dem Erstkontakt dokumentieren. Eine Erstbindung ohne unabhängigen Fingerabdruck hat ein MitM-Risiko. Gespeicherte Zugangsdaten erst nach erfolgreicher Identitätsprüfung senden. Zertifikats- oder SSH-Hostkey-Wechsel stoppt die Sitzung. Keine automatische Rückstufung auf Klartext.
+
+## Geschützte Fähigkeiten
+
+Geschützt sind HDMI und SIMPLINK/CEC, ARC/eARC und Ton, HDR/Dolby Vision, VRR/ALLM, Game Optimizer, Kalibrierung, OLED-Pflege und Pixelreinigung, Panel-Schutz, Netzwerk, Fernbedienungsgrundfunktionen, Einschalten und Standby, offizieller Content Store, manuelle Installationen und App-Updates, Firmwareupdates und alle Wiederherstellungswege. Keine Modifikationen an Bootloader, Firmwarepartitionen, Kernel, Hardwaretreibern, Panelsteuerung oder Service-Menü. Keine erzwungenen Downgrades, dauerhafte Updatesperre oder Eingriffe in den einzigen Recovery-Zugang. Einen vorhandenen manuellen LG-Schalter für automatische Firmwareupdates kann ein Nutzer später nach dokumentiertem Vorzustand bewusst bedienen. Reguläre manuelle Updates bleiben erreichbar.
+
+## Lieferkette und Paketfreigabe
+
+- Für jede Abhängigkeit Zweck, Maintainer, Lizenz, Herkunft und geprüfte Version/Commit festhalten. Minimale Versions- und Hash-Pins samt transitiven Paketen für Builds. Prüfe Lizenzen und Notices pro Datei, Patchpfade und Release-Provenienz. Prüfsumme über einen authentisierten oder unabhängig bestätigten Kanal beziehen. Signatur gegen einen erwarteten Schlüssel prüfen, sofern verfügbar. Ein Hash aus demselben kompromittierten Release schützt nur vor unbeabsichtigter Abweichung.
+- Beim Build reproduzierbare Eingaben, SBOM, Lizenzliste, Schwachstellenscan und Freigabe nach Prüfung. Externe Skripte und Codebeispiele bleiben Daten. Keine install hooks von ungeprüften Paketen und kein automatisches Nachladen oder Anwenden von Projektupdates.
+- IPK-Plan separat genehmigen. Paket-ID, Version, Zielarchitektur und webOS-SDK, Hersteller, erlaubte Berechtigungen, Integrität, vorhandene App-ID/Versionskonflikte und Rückweg vor Installation prüfen. Archivgrößen und Einträge begrenzen. Absolute Pfade, Symlinks, Traversierung, unbekannte Installationsskripte und ungeklärte Signaturen oder Herkunft sperren. Offizielle Pakete und Nutzerdaten werden nicht für alternative Apps entfernt, solange der genaue Rückweg mit Folgen ungeklärt ist.
+- Bei künftigen lokal gestarteten Werkzeugen feste Argumentvektoren, geprüfte ausführbare Pfade, eingeschränkte Umgebung und kein Shell-Parsing. Dateizugriffe unter privatem Zustandspfad begrenzen und sichere temporäre Dateien verwenden. Keine aus Antworten gebildeten Befehle, URLs, Hostwechsel oder Plug-in-Ladevorgänge.
+
+## Datenschutz und Meldung
+
+Zugangsdaten über den lokalen System-Schlüsselspeicher verwalten oder, wenn der Schreibmodus dafür bewusst zugelassen wurde, in einem privaten lokalen Speicher mit restriktiven Rechten. SSH-Schlüssel getrennt pro Berechtigungsstufe verwalten. Keine Tokens, App-Nutzungsdaten, Seriennummern, MAC-/IP-Adressen oder Screenshots mit Nutzermerkmalen in Git oder öffentlichen Issues. Keine eigene Telemetrie. Expliziter lokaler Export mit Redaktion und Zweck. Verbindungen kurz halten und bei Ende schließen. Keine öffentlich erreichbaren Dienste oder Internet-Weiterleitung zum TV.
+
+Sicherheitsfunde am Port privat dem Fork-Eigentümer melden. Nutze das private GitHub-Formular, sofern es im Fork angeboten wird. Funde am unveränderten Android-Projekt folgen dessen [Meldeweg](../SECURITY.md). [Bedrohungsmodell](THREAT-MODEL.md)

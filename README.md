@@ -19,6 +19,19 @@
   <a href="docs/PRESS.md"><img src="docs/card.jpg" alt="537 TV models · 147 brands · 32 languages · 575 KB launcher. Featured in TechCrunch, TechRadar, Tom's Guide, Mashable, Android Authority, XDA, FlatpanelsHD, It's FOSS, Phandroid, GIGAZINE, Xataka, WinFuture, Frandroid, Macitynet, Techaeris, TechPP and 605 more: 621 articles from 59 countries. Before: stock Google TV home with a sponsored ad. After: the Clean Your TV launcher. #1 trending repo of the week, Oct 19–25 2026, via trendshift.io." width="800"></a>
 </p>
 
+## LG webOS port
+
+This fork is researching a local administration tool for LG webOS, starting with the
+OLED48C43LA (C4, Germany/EU) on firmware 43.21.96. Phase 1 covers feasibility, architecture
+and recovery design. Device support is unverified. If you have an LG TV, the Android
+instructions below do not apply.
+
+- [Project specification](docs/PROJECT-SPECIFICATION.md) · [Research](docs/RESEARCH.md) ·
+  [Compatibility and evidence](docs/COMPATIBILITY.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) ·
+  [Threat model](docs/THREAT-MODEL.md) · [Recovery](docs/RECOVERY.md)
+- [Test strategy](docs/TEST-STRATEGY.md) · [Roadmap](docs/ROADMAP.md)
+
 ## Start here
 
 | You have | Go to |
@@ -118,7 +131,7 @@ Anything running **Android TV** or **Google TV**.
 | **Android TV, Google TV** | The debloat and the launcher. |
 | **Fire TV** | The debloat half, since Fire OS will not hand Home to a third-party launcher. On a Fire TV Stick 4K (AFTKM, Fire OS 8) the launcher still runs on top of Amazon's Home with `stock_home_redirect`: see [its list](examples/amazon-fire-tv-stick-4k-2023/debloat.txt). And on the 2015 Fire TV Box (Fire OS 5) even that half fails: every `pm` route is refused. |
 | **A few China-market TCL sets** | They refuse to install any launcher at all; their lists say so in the header. |
-| **Samsung (Tizen), LG (webOS), Roku, Vizio, Hisense VIDAA** | Not supported (no ADB). Turn off the tracking instead: [cleanyour.tv/not-android](https://cleanyour.tv/not-android). See [SHOWCASE.md](SHOWCASE.md#other-platforms-fire-tv-and-lg-webos) for four webOS ports, and [docs/devices/samsung-tizen.md](docs/devices/samsung-tizen.md) for what a 2021 Samsung set answers over Wi-Fi (no ADB, so no `pm disable-user`) if you are weighing a Tizen port. For an LG webOS 26 set, [docs/devices/lg-webos.md](docs/devices/lg-webos.md) covers the settings and DNS filtering with a firewall rule against other resolvers. |
+| **Samsung (Tizen), LG (webOS), Roku, Vizio, Hisense VIDAA** | The Android tools require ADB and do not support these platforms. Turn off the tracking instead: [cleanyour.tv/not-android](https://cleanyour.tv/not-android). See [SHOWCASE.md](SHOWCASE.md#other-platforms-fire-tv-and-lg-webos) for four webOS ports, and [docs/devices/samsung-tizen.md](docs/devices/samsung-tizen.md) for what a 2021 Samsung set answers over Wi-Fi (no ADB, so no `pm disable-user`) if you are weighing a Tizen port. For an LG webOS 26 set, [docs/devices/lg-webos.md](docs/devices/lg-webos.md) covers the settings and DNS filtering with a firewall rule against other resolvers. |
 
 Tested lists from contributors, one folder per model in [`examples/`](examples/). The brands with the
 most lists, each linked to its models on the website:
@@ -560,6 +573,27 @@ The people whose work is in this repo:
 <a href="https://star-history.com/#Gathin23/cleanyourtv&Date"><img src="https://api.star-history.com/svg?repos=Gathin23/cleanyourtv&type=Date" alt="Star history chart" width="640"></a>
 
 </details>
+
+## Repo map
+
+| Path | What it is |
+|---|---|
+| `PROMPT.md` | The prompt people paste into their agent. Brand-neutral; safety rules live here. |
+| `README.md` | Front page, with the brand grid (generated from `examples/*/tv.json` by `tools/gen_tables.py`) and the Tools table. Longer guides it links live in `docs/`: `launcher.md`, `restore.md`, `firmware-updates.md`, `privacy.md` and `faq.md`. `README.<lang>.md` are its translations (`zh-CN`, `zh-TW`, `vi`, `ja`, `it`, `nl`, `de`, `uk`, `tr`, `uz`, `fr`, `es`). |
+| `CONTRIBUTING.md` | The contributor guide for people. "Where does my idea go?" is the routing table. |
+| `SECURITY.md` | Private vulnerability reporting. |
+| `SHOWCASE.md` | Projects built on this repo that live in their own repositories. |
+| `CODE_OF_CONDUCT.md` | Includes the rule against publishing device identifiers, Wi-Fi names and IPs. |
+| `examples/` | One folder per tested TV model: `debloat.txt`, `tv.json` (its row in the TV tables), sometimes a `README.md` and a `config.json`. Indexed in `examples/README.md`, whose table is generated too. |
+| `docs/` | `docs/TROUBLESHOOTING.md`, the module-card contract (`docs/modules.md`), `docs/devices/` for models with notes but no tested list, and the [workflows](AGENTS.md#workflows). |
+| `launcher/` | The reference launcher, package `com.gathin.tvhome`: plain Java, AndroidX RecyclerView and DynamicAnimation, `minSdk` 26, no `INTERNET` permission. |
+| `themes/` | One folder per theme: `config.json`, a required `screenshot.jpg`, optional wallpapers. Keys are documented in `themes/README.md`. |
+| `addons/` | Optional module-card apps, each its own Gradle project, never built into the launcher. |
+| `tools/` | The ADB client (`tv.py`) and the scripts, listed in the README's Tools table. Shell scripts have PowerShell twins. Each script's usage is in its first lines, and the larger ones have a guide beside them (`tools/*.md`): read it before running the script. |
+| `tests/` | Python `unittest` suite: list format, README tables, press counts, themes, add-ons, the Home guard and the tools against fake TVs. |
+| `.github/workflows/` | `ci.yml` (tests, launcher build, APK size gate), `addons.yml`, `maintainer-bot.yml`. |
+| `.github/maintainer/MAINTAINER.md` | The review policy the maintainer and the PR bot apply. |
+| `.github/pull_request_template.md` | The PR checklist. Fill it in. |
 
 ## Contact
 

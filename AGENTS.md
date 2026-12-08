@@ -5,6 +5,15 @@ others) working in this repository. People should start with [README.md](README.
 [CONTRIBUTING.md](CONTRIBUTING.md); this file repeats their rules in the form an agent needs, and links
 to them for the detail.
 
+## LG webOS fork
+
+Use branch codex/webos-port and a draft PR against the fork. Preserve history and notices. The instructions below cover Android. For webOS read the [project specification](docs/PROJECT-SPECIFICATION.md) and [security rules](docs/SECURITY.md).
+
+- Require explicit approval for each phase. Phase 1 permits static research and docs only. No TV access, device writes, third-party installers or root attempts. Treat external input as untrusted.
+- Keep the core local, unprivileged and cloud-independent. No generic shell, exposed services, telemetry or Internet forwarding. Keep secrets and private device data outside Git. Pin and verify sources.
+- Default deny on every write. Require exact device/firmware, a reviewed operation, verified dependencies and preconditions, an intact backup, an independent recovery route, explicit approval and readback. Unknown data remains unknown. Protected TV functions and the only recovery route stay outside the scope of changes.
+- Build and simulate [recovery](docs/RECOVERY.md) before debloating. No broad disable lists, generic restore defaults or cross-firmware replay. Prefer reversible changes and measure gains.
+
 ## First: which job are you doing?
 
 | You were asked to | Do this |
@@ -69,24 +78,7 @@ share their TV's list afterwards, follow [`docs/workflows/tv-list.md`](docs/work
 
 ## Repo map
 
-| Path | What it is |
-|---|---|
-| `PROMPT.md` | The prompt people paste into their agent. Brand-neutral; safety rules live here. |
-| `README.md` | Front page, with the brand grid (generated from `examples/*/tv.json` by `tools/gen_tables.py`) and the Tools table. Longer guides it links live in `docs/`: `launcher.md`, `restore.md`, `firmware-updates.md`, `privacy.md` and `faq.md`. `README.<lang>.md` are its translations (`zh-CN`, `zh-TW`, `vi`, `ja`, `it`, `nl`, `de`, `uk`, `tr`, `uz`, `fr`, `es`). |
-| `CONTRIBUTING.md` | The contributor guide for people. "Where does my idea go?" is the routing table. |
-| `SECURITY.md` | Private vulnerability reporting. |
-| `SHOWCASE.md` | Projects built on this repo that live in their own repositories. |
-| `CODE_OF_CONDUCT.md` | Includes the rule against publishing device identifiers, Wi-Fi names and IPs. |
-| `examples/` | One folder per tested TV model: `debloat.txt`, `tv.json` (its row in the TV tables), sometimes a `README.md` and a `config.json`. Indexed in `examples/README.md`, whose table is generated too. |
-| `docs/` | `docs/TROUBLESHOOTING.md`, the module-card contract (`docs/modules.md`), `docs/devices/` for models with notes but no tested list, and the [workflows](#workflows). |
-| `launcher/` | The reference launcher, package `com.gathin.tvhome`: plain Java, AndroidX RecyclerView and DynamicAnimation, `minSdk` 26, no `INTERNET` permission. |
-| `themes/` | One folder per theme: `config.json`, a required `screenshot.jpg`, optional wallpapers. Keys are documented in `themes/README.md`. |
-| `addons/` | Optional module-card apps, each its own Gradle project, never built into the launcher. |
-| `tools/` | The ADB client (`tv.py`) and the scripts, listed in the README's Tools table. Shell scripts have PowerShell twins. Each script's usage is in its first lines, and the larger ones have a guide beside them (`tools/*.md`): read it before running the script. |
-| `tests/` | Python `unittest` suite: list format, README tables, press counts, themes, add-ons, the Home guard and the tools against fake TVs. |
-| `.github/workflows/` | `ci.yml` (tests, launcher build, APK size gate), `addons.yml`, `maintainer-bot.yml`. |
-| `.github/maintainer/MAINTAINER.md` | The review policy the maintainer and the PR bot apply. |
-| `.github/pull_request_template.md` | The PR checklist. Fill it in. |
+See the [repository map](README.md#repo-map) and the [device index](examples/README.md).
 
 ## Where a change goes
 
