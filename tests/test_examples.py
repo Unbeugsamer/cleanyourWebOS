@@ -121,7 +121,7 @@ class ExampleListsTest(unittest.TestCase):
     def test_readme_table_has_one_row_per_list(self):
         # README.md has no TV table of its own any more: it points at examples/README.md and the site's
         # search. A translation that still carries the short table has one row per list.
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / "ANDROID.md").read_text(encoding="utf-8")
         self.assertIn("[examples/README.md](examples/README.md)", readme)
         self.assertIn("https://cleanyour.tv/tvs", readme)
         example_rows = table_rows(EXAMPLES / "README.md", "| Folder |")

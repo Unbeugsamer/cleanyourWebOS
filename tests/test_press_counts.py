@@ -1,7 +1,7 @@
 """Keeps the press numbers in docs/PRESS.md, the README cards and the card source in step.
 
 The article total is written in every place that states it: the PRESS.md intro, its per-country index
-line, the alt text of the card in README.md, the alt text of the same card in README.nl.md (in Dutch),
+line, the alt text of the card in ANDROID.md, the alt text of the same card in README.nl.md (in Dutch),
 README.de.md (in German), README.uk.md (in Ukrainian) and README.tr.md (in Turkish), and
 tools/readme_featured.py (which draws the line onto docs/featured.png). Adding one article by hand
 means editing all of them; this checks they agree, so a PR that adds a row and forgets the counts
@@ -31,10 +31,10 @@ beside it, which is where a regeneration lands - a contributor adding a list fol
 their PR stays green.
 
 One front page writes that paragraph without the picture: README.pt-BR.md has no docs/card.jpg, so the pages
-above - which come from the card - never reach it, and it sat at the 420 models and 108 brands README.md
+above - which come from the card - never reach it, and it sat at the 420 models and 108 brands ANDROID.md
 stated when the translation landed while the card had moved on. Its coverage clause also opened with
 "inclui" rather than a colon, the one shape every other page uses, so the reader found nothing to cut the
-three numbers out of. Both are read here now, against README.md's alt text and docs/PRESS.md.
+three numbers out of. Both are read here now, against ANDROID.md's alt text and docs/PRESS.md.
 
 README.he.md, added with the Hebrew translation (4af8a7ee), was the second page of that kind: a story
 section with the totals sentence and the coverage clause, and no card, so neither the alt-text walk nor the
@@ -53,7 +53,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 PRESS = ROOT / "docs" / "PRESS.md"
-README = ROOT / "README.md"
+README = ROOT / "ANDROID.md"
 FEATURED = ROOT / "tools" / "readme_featured.py"
 PRESS_RECIPE = ROOT / "docs" / "workflows" / "press.md"
 
@@ -76,10 +76,10 @@ VIDEO_LINK = re.compile(r"\((https?://[^)\s]*(?:youtube\.com|bilibili\.com)/[^)\
 # are not.
 CARD_ALT = re.compile(r'src="docs/card(?:-halloween)?\.jpg"[^>]*?alt="([^"]*)"')
 # The front pages that show the card and repeat its numbers in the story section today.
-STORY_PAGES = ("README.md", "README.de.md", "README.nl.md", "README.uk.md", "README.tr.md")
+STORY_PAGES = ("ANDROID.md", "README.de.md", "README.nl.md", "README.uk.md", "README.tr.md")
 # Front pages that carry the story paragraph without the card: README.pt-BR.md, README.he.md and
 # README.uz.md have no docs/card.jpg, so card_alt_texts() never reaches them and none of the checks
-# above read the numbers they write. README.pt-BR.md said the totals README.md had when the
+# above read the numbers they write. README.pt-BR.md said the totals ANDROID.md had when the
 # translation landed (420 models, 108 brands) and its coverage clause opened with "inclui" rather than
 # a colon, so coverage_numbers() cut nothing out of it either; README.he.md was read by nothing at all,
 # and a stale pair there left every test green. A page is found by its paragraph, not added here by
@@ -103,7 +103,7 @@ SENTENCE = re.compile(r"(?<=[.!?])\s+")
 def card_alt_texts():
     """{file name: alt text} for every README whose card image carries an alt text."""
     out = {}
-    for path in sorted(ROOT.glob("README*.md")):
+    for path in sorted([ROOT / "ANDROID.md", *ROOT.glob("README.*.md")]):
         match = CARD_ALT.search(path.read_text(encoding="utf-8"))
         if match:
             out[path.name] = match.group(1)
@@ -113,7 +113,7 @@ def card_alt_texts():
 def paragraphs(text):
     """A page split into paragraphs, one per entry, a sentence wrapped over two lines joined back up.
 
-    README.md and README.uk.md break the coverage sentence after "articles from"; README.nl.md puts the
+    ANDROID.md and README.uk.md break the coverage sentence after "articles from"; README.nl.md puts the
     whole story in one line. Reading paragraph by paragraph is what makes the four pages look alike.
     """
     out, current = [], []
@@ -138,7 +138,7 @@ def story_pages(root=ROOT):
     carries the paragraph and no card, was read by nothing at all.
     """
     out = []
-    for path in sorted(Path(root).glob("README*.md")):
+    for path in sorted(p for p in [Path(root) / "ANDROID.md", *Path(root).glob("README.*.md")] if p.is_file()):
         for paragraph in paragraphs(path.read_text(encoding="utf-8")):
             if PRESS_LINK.search(paragraph) and "YouTube" in paragraph:
                 out.append(path.name)
@@ -389,7 +389,7 @@ class PressCountsTest(unittest.TestCase):
 
     def test_every_readme_card_states_the_same_numbers(self):
         # The card is on every page in STORY_PAGES, and each alt text states the total, the country count
-        # and the "+N more" in its own language. It began on README.md, README.nl.md and README.de.md, and
+        # and the "+N more" in its own language. It began on ANDROID.md, README.nl.md and README.de.md, and
         # only the English one was checked, so the press commit that took the list to 296 articles had to change the
         # Dutch alt text by hand as well (6cc2fdc9), and a PR written from docs/workflows/press.md left
         # the Dutch front page claiming an older count. The German page is the case the recipe still
@@ -484,12 +484,12 @@ class StoryPagesTest(unittest.TestCase):
         # README.he.md landed with the paragraph and no card, so the walk over card_alt_texts() never saw
         # it. The paragraph is what a page is found by, and it is found wrapped, as README.uk.md writes it.
         with tempfile.TemporaryDirectory() as root:
-            self.write(root, "README.md", self.STORY + self.CARD)
+            self.write(root, "ANDROID.md", self.STORY + self.CARD)
             self.write(root, "README.he.md",
                        "הרשימות כיסו 450 דגמים מ־122 מותגים. סיקור בתקשורת: 412 כתבות\n"
                        "מ־54 מדינות ו־229 סרטונים ב־YouTube וב־Bilibili. [docs/PRESS.md](docs/PRESS.md)\n")
             self.write(root, "README.ja.md", self.CARD)  # a card, no paragraph yet
-            self.assertEqual(["README.he.md", "README.md"], story_pages(Path(root)))
+            self.assertEqual(["ANDROID.md", "README.he.md"], story_pages(Path(root)))
 
     def test_a_press_link_without_the_story_is_not_a_story_page(self):
         # A front page may link docs/PRESS.md elsewhere - its links section, say - without carrying the
@@ -594,10 +594,10 @@ class FrontPageTotalsTest(unittest.TestCase):
 
     def test_the_pages_with_the_story_but_no_card_state_the_totals_README_states(self):
         # README.pt-BR.md and README.he.md have the story sentence but no card, so the loop above
-        # never reads them: README.pt-BR.md was left at 420 models and 108 brands while README.md's
+        # never reads them: README.pt-BR.md was left at 420 models and 108 brands while ANDROID.md's
         # alt text had moved to 433 and 114, and README.he.md repeated the pair with nothing reading
         # it. The card's alt text is the generated copy, so that is what these pages are held to.
-        card = card_totals(self.pages["README.md"])
+        card = card_totals(self.pages["ANDROID.md"])
         pages = [name for name in story_pages() if name not in self.pages]
         self.assertLessEqual(
             set(STORY_WITHOUT_CARD), set(pages),
@@ -610,11 +610,11 @@ class FrontPageTotalsTest(unittest.TestCase):
                 self.assertEqual(
                     card, read,
                     f"{name} states (TV models, brands) {read} in its story sentence and "
-                    f"README.md's card states {card}; tools/gen_tables.py does not rewrite that sentence")
+                    f"ANDROID.md's card states {card}; tools/gen_tables.py does not rewrite that sentence")
 
     def test_the_walk_reads_the_totals_this_file_was_written_for(self):
         # A reader answering () or None for every page would pass the rule above; each page carries two
-        # numbers today, and README.md is the page this file's own example is quoted from.
+        # numbers today, and ANDROID.md is the page this file's own example is quoted from.
         self.assertGreaterEqual(len(self.pages), len(STORY_PAGES), f"only {len(self.pages)} front pages show the card")
         for name in STORY_PAGES:
             read = catalogue_numbers((ROOT / name).read_text(encoding="utf-8"))

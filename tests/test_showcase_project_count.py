@@ -3,7 +3,7 @@
 The line was right at 70 rows. Then four projects landed in three separate merges - the HAAM HDMI
 visibility fork, the Bluetooth pill fork and Tellyscope - and one of the three bumped the number
 (70 -> 71) while the others did not, so the page offered a reader four projects fewer than it holds.
-README.md's "Built something on top?" row spells the same number and had drifted on its own: it said
+ANDROID.md's "Built something on top?" row spells the same number and had drifted on its own: it said
 seventy while the page said 71.
 
 These tests read the number out of the page rather than copying it into the test, count the project
@@ -45,7 +45,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOWCASE = ROOT / "SHOWCASE.md"
-README = ROOT / "README.md"
+README = ROOT / "ANDROID.md"
 
 # The page held 50+ rows when this test landed. A parser that silently matches nothing (a changed
 # row layout, a reordered page) must not read as "0 == 0, all good".
@@ -181,7 +181,7 @@ def spelled_count(lines, word, reader, most=6):
 
 
 def readme_spelled(lines):
-    """README.md's "<words> projects", read with the English parser."""
+    """ANDROID.md's "<words> projects", read with the English parser."""
     return spelled_count(lines, "projects", spelled_number)
 
 
@@ -196,7 +196,7 @@ def pt_spelled(lines):
 # language's parser; a page that writes it in digits (which is what a classifier or a compound would
 # otherwise sit in the way of) is read with digits_number().
 COUNT_PAGES = {
-    "README.md": ("projects", spelled_number),
+    "ANDROID.md": ("projects", spelled_number),
     "README.fr.md": ("projets", digits_number),
     "README.pt-BR.md": ("projetos", spelled_number_pt),
     "README.de.md": ("Projekte", digits_number),
@@ -222,7 +222,7 @@ def audit(showcase_lines):
     if stated != counted:
         return stated, counted, (
             f"SHOWCASE.md says {stated} projects and its tables hold {counted} rows: bump the number "
-            "(and README.md's spelled one) when you add a project"
+            "(and ANDROID.md's spelled one) when you add a project"
         )
     return stated, counted, None
 

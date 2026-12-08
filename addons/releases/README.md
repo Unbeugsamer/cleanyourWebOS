@@ -1,7 +1,7 @@
 # Releases
 
 What your Sonarr and Radarr release today, what comes in the next 7 days, and what was added last, as one screen
-on the TV. For the [Clean Your TV](../../README.md) launcher it declares a [module card](../../docs/modules.md)
+on the TV. For the [Clean Your TV](../../ANDROID.md) launcher it declares a [module card](../../docs/modules.md)
 ("Releases"). On any other Android TV home it is an ordinary app.
 
 | Column | Shows |

@@ -15,7 +15,7 @@
      ADB open" is the rule, and on some firmware the port stays listening across reboots until the toggle
      goes off (`tcl-55q9k`'s header says so for its own set).
      `tests/test_list_gives_commands.py` refuses a header that names none of the five scripts and no
-     README: a folder whose firmware needs a batch of its own gives the commands in its `README.md`
+     README: a folder whose firmware needs a batch of its own gives the commands in its `ANDROID.md`
      instead, which counts.
    - One package per line, grouped under a comment that names the group, with a trailing comment on anything
      non-obvious. No duplicates, nothing but package names outside comments.
@@ -23,7 +23,7 @@
      casting, `debloat-65u7esg.txt` for another unit - named for the unit it is for or what it keeps. An owner
      applies it with `tools/disable.sh` like the first, so every `debloat*.txt` is read the same way: its own
      first line, its own Apply and Undo, and the rule above (one of the five scripts, or the folder's
-     `README.md`), which `tests/test_list_gives_commands.py` holds for each list rather than for `debloat.txt`
+     `ANDROID.md`), which `tests/test_list_gives_commands.py` holds for each list rather than for `debloat.txt`
      alone.
 3. List only packages you actually disabled and lived with for a few days. Note anything you re-enabled.
    Mark untested entries as comments.
@@ -70,7 +70,7 @@
    has room for `Google TV launcher on Android TV 11`, the short one for `Google TV 11`.
    `tests/test_examples.py` checks the file.
 5. Change nothing outside the folder. The tables in `examples/README.md` and `README.nl.md`, the brand grid in
-   `README.md`, `README.nl.md`, `README.de.md`, `README.uk.md` and `README.tr.md`, and the counts (the
+   `ANDROID.md`, `README.nl.md`, `README.de.md`, `README.uk.md` and `README.tr.md`, and the counts (the
    `TV models` number in the card's alt text) are generated from every `tv.json` by `tools/gen_tables.py`,
    which a maintainer runs after merging; CI compares them only on `main`.
    One copy of those counts is outside the generated blocks: the story sentence that shows the card on the same
@@ -81,18 +81,18 @@
    card states (387, 103)`), so they move in the same commit. The sentence is not only on the pages that show
    the card: `README.pt-BR.md`, `README.he.md`, `README.uz.md`, `README.fr.md`, `README.es.md` and
    `README.el.md` carry the story paragraph without it, so `tools/gen_tables.py` writes nothing there and the
-   same check holds their pair to `README.md`'s alt text in the same words a card page's pair is held to - a
+   same check holds their pair to `ANDROID.md`'s alt text in the same words a card page's pair is held to - a
    regeneration that bumps the pages above and stops leaves those pages red. A translation that copies the
    story paragraph joins them the day it lands.
    The brand grid itself is hand-kept on one page:
    `README.he.md` carries neither the card nor the `tv-brands` markers, so `tools/gen_tables.py` cannot write
    it and `tests/test_readme_he_brand_block.py` reads its grid, its two-list line, its single-list names and
-   its `<summary>` numbers against README.md's copy - a regeneration moves the Hebrew page with it, while a
+   its `<summary>` numbers against ANDROID.md's copy - a regeneration moves the Hebrew page with it, while a
    list PR, which touches only its own folder, leaves both pages where they were and stays green.
-6. A `README.md` for TV-specific notes and a `config.json` with the dock are welcome in the folder. So is a
+6. A `ANDROID.md` for TV-specific notes and a `config.json` with the dock are welcome in the folder. So is a
    picture, while a page shows it: a screenshot left beside the list that no page links is one a reader never
    sees, and `tests/test_example_pictures_linked.py` names every one of them
-   (`examples/<folder>/home.jpg`), so it has to be shown by an image in the folder's own `README.md` or by a
+   (`examples/<folder>/home.jpg`), so it has to be shown by an image in the folder's own `ANDROID.md` or by a
    `docs/devices/` note that displays it - otherwise screenshots belong in the pull request, not the tree. The
    suffix has to be true as well: `tests/test_image_files.py` reads the first bytes of every image-named file,
    so a PNG saved as base64 text is refused by name rather than drawing a broken picture on GitHub (two had
@@ -102,14 +102,14 @@
    A whole theme may sit in a theme/ subfolder beside the list instead of a `config.json` at the folder's
    root: six folders do (`motorola-mt4310`, `nokia-streaming-box-8000`, `philips-google-tv-ta7`,
    `tivo-stream-4k`, `xiaomi-mi-box-s`, `xiaomi-mitv-afmu0`), a wallpaper and a wallpapers/ collection
-   included, and the folder's own `README.md` is where the owner is told to edit it and push it with
+   included, and the folder's own `ANDROID.md` is where the owner is told to edit it and push it with
    `TV_HOST=<tv ip> tools/theme.sh examples/philips-google-tv-ta7/theme`. Both checks that read a shipped `config.json`
    (`tests/test_shipped_config_keys_are_read.py` and `tests/test_shipped_config_values.py`) walk
    `examples/` at any depth, so a key or a value in that subfolder is judged where it sits rather than
    skipped. `tools/theme.sh` is handed the folder that holds the `config.json` you are pushing, which for
    a theme is the subfolder. `examples/xiaomi-mitv-afmu0` is the one of the six that also keeps a
    `config.json` at the folder's own root, from a second unit of the same board: the subfolder is the
-   theme its `README.md` has the owner push, and the root file is that other unit's dock and button map.
+   theme its `ANDROID.md` has the owner push, and the root file is that other unit's dock and button map.
    A package count ("The 38 packages that were disabled", "the debloat list disables 71 packages", "The
    list disables **N packages**", "The list contains N packages", "`debloat.txt` is the list: N
    packages") is compared with what `tools/disable.sh` would send for the list, so a line added or
@@ -133,7 +133,7 @@
    `config.json` takes only the keys `themes/README.md`'s Keys table says a theme can set: the rows it marks
    `config.xml` only - the vendor settings screens, the icon tiles - are never read out of a pushed file, so
    `theme.sh` drops them without a word and the launcher keeps its own value. A set that needs one wants that
-   line in the folder's `README.md`, for the owner to set in `launcher/app/src/main/res/values/config.xml`
+   line in the folder's `ANDROID.md`, for the owner to set in `launcher/app/src/main/res/values/config.xml`
    before building. `tests/test_shipped_config_keys_are_read.py` holds every shipped `config.json` to the
    table. Do not add install or restore scripts, Private DNS or AdGuard setup, or `pm uninstall` steps: the
    folder only disables, and `tools/disable.sh` and `tools/restore.sh` do the rest.
@@ -153,7 +153,7 @@ Edits to someone else's list are judgement calls, so say in the PR which TV you 
 row should say something new, change the folder's `tv.json`, not the tables.
 
 Then run the tests with the checkout's venv: `tools/venv/bin/python -m unittest discover -s tests -v`.
-[`README.md`'s by-hand block](../../README.md) builds it, and it is where `tools/requirements.txt` puts the
+[`ANDROID.md`'s by-hand block](../../ANDROID.md) builds it, and it is where `tools/requirements.txt` puts the
 `adb_shell` the suite imports - under the system `python3` those checks skip and the run still says OK. The
 picture, card and wallpaper checks need Pillow as well: `tools/requirements-perf.txt` adds it, and without it
 they are reported as skips, not failures.

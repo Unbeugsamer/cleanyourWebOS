@@ -123,7 +123,7 @@ promises a rotation the launcher does not run, since a theme without the key rot
 licence it states ("The photos are CC BY / CC BY-SA, not MIT") to that theme's `CREDITS.md`, which the
 folder then has to have. A row that states none of them is quiet.
 
-Then bump the count in the Themes feature row of every front page that states it: `README.md` ("`N ship in
+Then bump the count in the Themes feature row of every Android front page that states it: `ANDROID.md` ("`N ship in
 themes/`"), `README.de.md`, `README.nl.md`, `README.uk.md`, `README.tr.md`, `README.pt-BR.md`,
 `README.he.md`, `README.uz.md`, `README.fr.md`, `README.es.md` and `README.el.md` (the last seven in digits), each in its own words. Those eleven pages are
 the ones that state it today rather than the rule. `tests/test_readme_theme_count.py` counts the folders

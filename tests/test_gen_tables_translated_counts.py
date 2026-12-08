@@ -1,7 +1,7 @@
 """tools/gen_tables.py writes README.nl.md's brand block, so it has to write that page's counts too.
 
 The script gained a translated README: README.nl.md carries the same generated brand block and short TV
-table as README.md, and the count line the block sits under stayed where it was - "316 tv-modellen · 89
+table as ANDROID.md, and the count line the block sits under stayed where it was - "316 tv-modellen · 89
 merken · 28 talen" over a grid built from 345 lists in 93 brands - because counts() only knew the
 English words ("N TV models · B brands · L languages · " and "| **N languages** |"). The page
 contradicted itself, one line apart, and nothing read either number: the English card's alt text is held
@@ -25,7 +25,7 @@ whose numbers did not move, so a translated page that lags is still caught, wher
 
 The mapping is also the whole list of pages the script writes, so a translation cannot copy the brand block
 by hand and be left out of it: README.de.md did exactly that when the German page landed, and its grid said
-"Xiaomi · 32" and "+49 more brands" over 97 brands while README.md said 34 and +53 - the block's own header
+"Xiaomi · 32" and "+49 more brands" over 97 brands while ANDROID.md said 34 and +53 - the block's own header
 says it is generated, and no run touched it. One test here walks the checkout for the markers and holds
 every page that carries them to being written.
 
@@ -99,7 +99,7 @@ alte Markenzeile
 
 
 def checkout(tmp, dutch: str | None = NL, german: str | None = DE):
-    """The fake checkout test_gen_tables.py builds, with the translated READMEs beside its README.md."""
+    """The fake checkout test_gen_tables.py builds, with the translated READMEs beside its ANDROID.md."""
     root = tree(tmp, LISTS)
     for page, text in (("README.nl.md", dutch), ("README.de.md", german)):
         if text is not None:
@@ -176,7 +176,7 @@ class TranslatedCountsTest(unittest.TestCase):
     def test_the_english_page_keeps_the_english_words(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = checkout(tmp)
-            readme = self.render(root)["README.md"]
+            readme = self.render(root)["ANDROID.md"]
         self.assertEqual((3, 2, 3), numbers(readme, ("TV models", "brands", "languages")))
         self.assertIn("| **3 languages** |", readme)
         self.assertNotIn("tv-modellen", readme)
@@ -308,10 +308,10 @@ class ThisRepositoryTest(unittest.TestCase):
         # script writes: README.de.md copied it by hand and was left out, and its grid said "Xiaomi · 32"
         # and "+49 more brands" over 97 brands. A translation that copies the block next is held here.
         pages, marker = [], "<!-- tv-brands:start"
-        for path in sorted(ROOT.glob("README*.md")):
+        for path in [ROOT / "ANDROID.md", *sorted(ROOT.glob("README*.md"))]:
             if marker in path.read_text(encoding="utf-8"):
                 pages.append(path.name)
-        self.assertLessEqual({"README.md", "README.nl.md", "README.de.md"}, set(pages),
+        self.assertLessEqual({"ANDROID.md", "README.nl.md", "README.de.md"}, set(pages),
                              f"the brand block's marker was not found where this test expects it: {pages}")
         written = set(gen_tables.OWNED) | set(gen_tables.TRANSLATIONS)
         for page in pages:

@@ -8,15 +8,15 @@ following the page exactly landed a red suite. Reproduced on the base commit by 
 1 reads:
 
     AssertionError: "SHOWCASE.md says 81 projects and its tables hold 82 rows: bump the number (and
-    README.md's spelled one) when you add a project"
-    AssertionError: 81 != 82 : README.md says 'eighty-one projects' and SHOWCASE.md holds 82 rows
+    ANDROID.md's spelled one) when you add a project"
+    AssertionError: 81 != 82 : ANDROID.md says 'eighty-one projects' and SHOWCASE.md holds 82 rows
 
 Nothing is copied in here. The phrase the page's count line must carry is read out of the check's own
 stated_number(), and the two numbers are proved by running that check over pages written in the test, so a
 checker that stops counting fails this pair instead of leaving the recipe stale.
 
 The step also names the pages that state the number, and that list is what a bump follows. It said "six
-translated front pages" and named seven files - `README.md`, `README.pt-BR.md`, `README.de.md`,
+translated front pages" and named seven files - `ANDROID.md`, `README.pt-BR.md`, `README.de.md`,
 `README.nl.md`, `README.uk.md`, `README.uz.md` and `README.fr.md` - while the check reads eight: the Spanish
 front page landed with its row already at the count, and the fold-in that bumped it to 243 added
 `README.es.md` to COUNT_PAGES without touching this step. A project added the way the step reads therefore
@@ -69,8 +69,8 @@ def steps(body=None):
 
 
 def the_count_step():
-    """The step that sends the author to README.md, i.e. the one that carries the second number."""
-    return [text for _, text in steps() if "README.md" in text]
+    """The step that sends the author to ANDROID.md, i.e. the one that carries the second number."""
+    return [text for _, text in steps() if "ANDROID.md" in text]
 
 
 def count_line_phrase():
@@ -80,12 +80,12 @@ def count_line_phrase():
 
 
 def pages_named(text):
-    """Every front page the text names, e.g. {"README.md", "README.es.md"}.
+    """Every front page the text names, e.g. {"ANDROID.md", "README.es.md"}.
 
-    `README.md` is the shortest shape, a translation adds one tag before `.md`, and a name written as a
+    `ANDROID.md` is the shortest shape, a translation adds one tag before `.md`, and a name written as a
     glob (`README*.md`) names no single page a bump can miss, so it is not read as one.
     """
-    return set(re.findall(r"README(?:\.[A-Za-z][A-Za-z-]*)?\.md", text))
+    return set(re.findall(r"ANDROID\.md|README(?:\.[A-Za-z][A-Za-z-]*)?\.md", text))
 
 
 def page(stated, rows):
@@ -97,9 +97,9 @@ def page(stated, rows):
 class ShowcaseRecipeCountTest(unittest.TestCase):
     def test_the_row_step_asks_for_both_counts(self):
         found = the_count_step()
-        self.assertEqual(len(found), 1, f"expected one step naming README.md, got {len(found)}")
+        self.assertEqual(len(found), 1, f"expected one step naming ANDROID.md, got {len(found)}")
         self.assertIn("SHOWCASE.md", found[0],
-                      "the step that asks for the count should name SHOWCASE.md's line as well as README.md's")
+                      "the step that asks for the count should name SHOWCASE.md's line as well as ANDROID.md's")
 
     def test_the_step_carries_the_count_line_the_check_reads(self):
         phrase = count_line_phrase()
@@ -137,7 +137,7 @@ class TheCheckStillAsksTest(unittest.TestCase):
         self.assertEqual(counted, 51)
         self.assertIsNotNone(error, "a page stating one project fewer than it holds was accepted")
         self.assertIn("bump the number", error)
-        self.assertIn("README.md", error, "the refusal should still send the author to README's spelled number")
+        self.assertIn("ANDROID.md", error, "the refusal should still send the author to README's spelled number")
 
     def test_an_agreeing_page_is_quiet(self):
         stated, counted, error = count.audit(page(50, 50))
@@ -185,11 +185,11 @@ class StepReaderTest(unittest.TestCase):
 
     def test_the_front_pages_are_read_out_of_a_wrapped_step(self):
         """The step wraps by hand, so a page named on a continuation line is still a page it names."""
-        body = ("1. Bump the count: `README.md`, `README.pt-BR.md`,\n"
+        body = ("1. Bump the count: `ANDROID.md`, `README.pt-BR.md`,\n"
                 "   `README.es.md` and the rest.\n2. Second step names `README.de.md`.\n")
         self.assertEqual(
             pages_named(dict(steps(body))[1]),
-            {"README.md", "README.pt-BR.md", "README.es.md"},
+            {"ANDROID.md", "README.pt-BR.md", "README.es.md"},
             "a page on a continuation line was read as no page, or a later step's page was read into this one",
         )
 

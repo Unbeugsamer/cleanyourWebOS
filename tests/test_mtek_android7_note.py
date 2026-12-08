@@ -31,7 +31,7 @@ INDEX = ROOT / "examples" / "README.md"
 BUILD_GRADLE = ROOT / "launcher" / "app" / "build.gradle"
 JAVA = ROOT / "launcher" / "app" / "src" / "main" / "java" / "com" / "gathin" / "tvhome"
 CVTE_PAGE = ROOT / "examples" / "super-general-cvte-t972" / "README.md"
-AGENTS = ROOT / "AGENTS.md"
+AGENTS = ROOT / "ANDROID-AGENTS.md"
 PROMPT = ROOT / "PROMPT.md"
 
 # What the note replaces: the file that makes each call, the call as the launcher's Java spells it, the

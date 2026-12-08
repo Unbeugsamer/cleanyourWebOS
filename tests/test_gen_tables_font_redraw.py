@@ -5,7 +5,7 @@ tools/readme_card.py, and each of them answers a font that is there but is not F
 Google Fonts zip renamed, one of the static single-weight files beside it) or a venv without Pillow -
 requirements.txt has none, docs/workflows/press.md installs requirements-perf.txt - with its own line and
 exit 1. subprocess.run(check=True) then turned that into a CalledProcessError traceback naming the font path
-as a command, after README.md, examples/README.md and tools/readme_stats.py had already been rewritten: the
+as a command, after ANDROID.md, examples/README.md and tools/readme_stats.py had already been rewritten: the
 run read like "nothing was drawn" while two files had changed, and neither picture was there. A maintainer
 following the script's own hint ("redraw docs/stats.png and docs/card.jpg (--font Fredoka.ttf ...)") in the
 venv AGENTS.md tells them to build (requirements.txt) got that.
@@ -192,7 +192,7 @@ class RedrawFailureTest(unittest.TestCase):
             # case the card scripts answer with their own line and exit 1.
             font.write_bytes(b"PK\x03\x04 not a font\n")
             done = run(root, "Fredoka.ttf", cwd=caller)
-            readme = (root / "README.md").read_text(encoding="utf-8")
+            readme = (root / "ANDROID.md").read_text(encoding="utf-8")
             pictures = [root / "docs" / "stats.png", root / "docs" / "card.jpg"]
         self.assertEqual(done.returncode, 1, f"a redraw that could not happen exited {done.returncode}")
         self.assertIn("docs/stats.png was not redrawn", done.stderr, done.stderr)
@@ -347,7 +347,7 @@ class RedrawInterpreterTest(unittest.TestCase):
             font = Path(tmp) / "Fredoka.ttf"
             font.write_bytes(b"any font path that exists: the stubs never read it")
             done = run(root, font)
-            readme = (root / "README.md").read_text(encoding="utf-8")
+            readme = (root / "ANDROID.md").read_text(encoding="utf-8")
             pictures = [root / "docs" / "stats.png", root / "docs" / "card.jpg"]
         self.assertEqual(done.returncode, 1, f"a draw that could not start exited {done.returncode}")
         self.assertIn("docs/stats.png was not redrawn", done.stderr, done.stderr)

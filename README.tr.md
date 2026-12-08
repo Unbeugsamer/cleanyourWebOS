@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  Okuyun: <a href="README.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · Türkçe · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a>
+  Okuyun: <a href="ANDROID.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · Türkçe · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a>
 </p>
 
 <p align="center">
@@ -549,7 +549,7 @@ içinde (rakamlar 6 Aralık 2026 itibarıyla).
 
 En faydalı katkı, TV'nizin temizlik listesidir; böylece aynı modele sahip bir sonraki kişi onu yeniden keşfetmek
 zorunda kalmaz. Biçim ve istediğimiz testler [CONTRIBUTING.md](CONTRIBUTING.md) içinde.
-Bir kodlama asistanı aracılığıyla mı katkıda bulunuyorsunuz? [AGENTS.md](AGENTS.md) ona aynı kuralları verir.
+Bir kodlama asistanı aracılığıyla mı katkıda bulunuyorsunuz? [ANDROID-AGENTS.md](ANDROID-AGENTS.md) ona aynı kuralları verir.
 
 | Nasıl yardım edilir | Ne anlama gelir |
 |---|---|

@@ -2,7 +2,7 @@
 
 Path.write_text() opens the file before it writes, so a page nobody could finish - a full disk, a
 read-only checkout, a file another process holds open - was left cut short under the name the repository
-ships it at. On README.md that is the front page cut to 16,384 bytes by a run stopped at a 16 KB file
+ships it at. On ANDROID.md that is the front page cut to 16,384 bytes by a run stopped at a 16 KB file
 limit, a traceback and exit 1, the code --check keeps for "the tables are out of date"; and the pages
 written before the one that stopped kept the new counts while the ones after it kept the old ones, so the
 tree was one no single run had written.
@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import gen_tables  # noqa: E402  (needs tools/ on the path first)
 from test_gen_tables import add, run, tree, tv  # noqa: E402
 
-PAGES = ["README.md", "examples/README.md", "tools/readme_stats.py"]
+PAGES = ["ANDROID.md", "examples/README.md", "tools/readme_stats.py"]
 LIMIT = 16 * 1024          # what `ulimit -f 16` gives a shell: 16 KB, in bytes once it reaches a process
 
 
@@ -49,7 +49,7 @@ def run_limited(root, *args, limit=LIMIT):
 def padded(tmp):
     """A small checkout whose README is over the limit, and a third list, so a run has pages to rewrite."""
     root = tree(tmp, [("tcl-a", tv("TCL A", "TCL")), ("tcl-b", tv("TCL B", "TCL"))])
-    readme = root / "README.md"
+    readme = root / "ANDROID.md"
     readme.write_text(readme.read_text(encoding="utf-8") + "Hand-written text stays. " * 700, encoding="utf-8")
     add(root, "tcl-c", tv("TCL C", "TCL"))
     return root
@@ -75,7 +75,7 @@ class TheWriteThatCannotFinishTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = padded(tmp)
             done = run_limited(root)
-            self.assertIn("cannot write README.md", done.stderr)
+            self.assertIn("cannot write ANDROID.md", done.stderr)
             self.assertIn("File too large", done.stderr)
             self.assertIn("Nothing was written", done.stderr)
             self.assertNotIn("Traceback", done.stderr)
@@ -145,7 +145,7 @@ class TheSetIsWrittenTogetherTest(unittest.TestCase):
             add(root, "tcl-c", tv("TCL C", "TCL"))
             code, out = run(root)
             self.assertEqual(code, 0, out)
-            self.assertIn("Updated: README.md, examples/README.md, tools/readme_stats.py", out)
+            self.assertIn("Updated: ANDROID.md, examples/README.md, tools/readme_stats.py", out)
 
 
 @unittest.skipUnless(os.name == "posix", "the mode and the symlink it keeps are POSIX ideas")
@@ -153,10 +153,10 @@ class TheReplacedPageTest(unittest.TestCase):
     def test_an_existing_page_keeps_the_mode_it_had(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            page = root / "README.md"
+            page = root / "ANDROID.md"
             page.write_text("old\n", encoding="utf-8")
             os.chmod(page, 0o640)
-            gen_tables.publish(root, [("README.md", "new\n")])
+            gen_tables.publish(root, [("ANDROID.md", "new\n")])
             self.assertEqual(page.read_text(encoding="utf-8"), "new\n")
             self.assertEqual(stat.S_IMODE(page.stat().st_mode), 0o640)
 
@@ -165,9 +165,9 @@ class TheReplacedPageTest(unittest.TestCase):
             root = Path(tmp)
             real = root / "real-readme.md"
             real.write_text("old\n", encoding="utf-8")
-            link = root / "README.md"
+            link = root / "ANDROID.md"
             link.symlink_to(real.name)     # a checkout whose page is a link to a copy elsewhere
-            gen_tables.publish(root, [("README.md", "new\n")])
+            gen_tables.publish(root, [("ANDROID.md", "new\n")])
             self.assertTrue(link.is_symlink(), "the run replaced the link with a regular file")
             self.assertEqual(real.read_text(encoding="utf-8"), "new\n")
 

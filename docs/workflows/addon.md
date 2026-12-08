@@ -24,7 +24,7 @@ needs no OK.
 3. It talks to the launcher only through the module-card contract (`docs/modules.md`, `docs/specs/card.md`).
    Nothing under `launcher/` changes, and `launcher/` never mentions `addons/`. If the idea needs a launcher
    change, it is not an add-on: open an issue.
-4. Its `README.md` has a Permissions section listing every permission and why, in the names its
+4. Its `ANDROID.md` has a Permissions section listing every permission and why, in the names its
    `AndroidManifest.xml` uses (`RECEIVE_BOOT_COMPLETED`, `SYSTEM_ALERT_WINDOW`), plus any network access or
    background service. No telemetry without an opt-in, no ads, your own art.
 5. Add `addons/<name>/screenshot.jpg`: the add-on on a real TV, its card in the grid or its own screen, a
@@ -39,7 +39,7 @@ needs no OK.
    add-ons that changed with `./gradlew --no-daemon assembleRelease`.
 
 Then run the tests with the checkout's venv: `tools/venv/bin/python -m unittest discover -s tests -v`.
-[`README.md`'s by-hand block](../../README.md) builds it, and it is where `tools/requirements.txt` puts the
+[`ANDROID.md`'s by-hand block](../../ANDROID.md) builds it, and it is where `tools/requirements.txt` puts the
 `adb_shell` the suite imports - under the system `python3` those checks skip and the run still says OK. The
 picture, card and wallpaper checks need Pillow as well: `tools/requirements-perf.txt` adds it, and without it
 they are reported as skips, not failures.

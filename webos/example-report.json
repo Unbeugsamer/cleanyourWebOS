@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "mode": "simulation",
+  "observed_on_utc": null,
+  "session": "completed",
+  "profile": {
+    "status": "candidate",
+    "candidate": {
+      "id": "lg-oled48c43la-43.21.96",
+      "family": "C4",
+      "model_year": 2024,
+      "reference_market": "EU",
+      "capability_evidence": {
+        "hello": "unverified_on_target",
+        "get_sys_info": "unverified_on_target"
+      }
+    },
+    "device_validated": false
+  },
+  "conflicts": [],
+  "warnings": [],
+  "queries": [
+    {
+      "id": "hello",
+      "status": "answered"
+    },
+    {
+      "id": "get_sys_info",
+      "status": "answered"
+    }
+  ],
+  "observations": [
+    {
+      "field": "model",
+      "source": "simulation",
+      "scope": "get_sys_info",
+      "status": "observed",
+      "value": "OLED48C43LA"
+    },
+    {
+      "field": "market",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "hardware_platform",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "firmware",
+      "source": "simulation",
+      "scope": "menu_observation",
+      "status": "observed",
+      "value": "43.21.96"
+    },
+    {
+      "field": "webos_marketing",
+      "source": "simulation",
+      "scope": "menu_observation",
+      "status": "observed",
+      "value": "26"
+    },
+    {
+      "field": "webos_release",
+      "source": "simulation",
+      "scope": "hello",
+      "status": "observed",
+      "value": "11.2.0"
+    },
+    {
+      "field": "sdk",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "build",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "ssap_interface",
+      "source": "simulation",
+      "scope": "tls_websocket",
+      "status": "observed",
+      "value": true
+    },
+    {
+      "field": "system_info_read_access",
+      "source": "simulation",
+      "scope": "get_sys_info",
+      "status": "observed",
+      "value": true
+    },
+    {
+      "field": "available_interfaces",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "ssap_service_inventory",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "ssap_hdmi_ports",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "energy_saving",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "other_permissions",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "visible_app_count",
+      "source": "simulation",
+      "scope": "menu_observation",
+      "status": "observed",
+      "value": 12
+    },
+    {
+      "field": "installed_apps",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "system_applications",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "app_launch_points",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "system_services",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "processes",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "dependencies",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "cpu",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "ram",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "memory_pressure",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "app_storage_total_mib",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "app_storage_free_mib",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "system_storage",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "autostart",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "preloading",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "zram",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "swap",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "live_plus",
+      "source": "simulation",
+      "scope": "menu_observation",
+      "status": "observed",
+      "value": false
+    },
+    {
+      "field": "ad_personalization",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "home_promotion",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "ai_recommendations",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "voice_recognition",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "quick_start_plus",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "hdmi_ports",
+      "source": "simulation",
+      "scope": "menu_observation",
+      "status": "observed",
+      "value": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "field": "quick_access_visible",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "partner_button_remap_visible",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "usage_statistics_visible",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    },
+    {
+      "field": "usage_statistics",
+      "source": "none",
+      "scope": "outside_session",
+      "status": "not_queried"
+    }
+  ]
+}

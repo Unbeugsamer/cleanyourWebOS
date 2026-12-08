@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · Ελληνικά · <a href="README.th.md">ภาษาไทย</a>
+  <a href="ANDROID.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · Ελληνικά · <a href="README.th.md">ภาษาไทย</a>
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@
 Η σελίδα αυτή παρουσιάζει τις βασικές λειτουργίες και τον τρόπο χρήσης τους. Οι εφαρμογές και οι περιορισμοί
 διαφέρουν ανά μοντέλο, περιοχή και έκδοση firmware: ελέγξτε πρώτα όσα αφορούν τη δική σας τηλεόραση.
 
-Σε περίπτωση απόκλισης, υπερισχύει το [αγγλικό README](README.md). Οι σημειώσεις για κάθε μοντέλο βρίσκονται στη
+Σε περίπτωση απόκλισης, υπερισχύει το [αγγλικό README](ANDROID.md). Οι σημειώσεις για κάθε μοντέλο βρίσκονται στη
 [λίστα τηλεοράσεων](examples/README.md).
 
 > [!WARNING]
@@ -559,7 +559,7 @@ tv-vibehack μέχρι τις 19 του μήνα· οι παλιοί σύνδε�
 
 Η πιο χρήσιμη συνεισφορά είναι η λίστα απενεργοποίησης της τηλεόρασής σας, ώστε ο επόμενος με το ίδιο μοντέλο να μη
 χρειαστεί να την ανακαλύψει από την αρχή. Το [CONTRIBUTING.md](CONTRIBUTING.md) περιγράφει τη μορφή και τις δοκιμές
-που ζητάμε. Συνεισφέρετε μέσω βοηθού προγραμματισμού; Το [AGENTS.md](AGENTS.md) του δίνει τους ίδιους κανόνες.
+που ζητάμε. Συνεισφέρετε μέσω βοηθού προγραμματισμού; Το [ANDROID-AGENTS.md](ANDROID-AGENTS.md) του δίνει τους ίδιους κανόνες.
 
 | Πώς να βοηθήσετε | Τι σημαίνει |
 |---|---|
