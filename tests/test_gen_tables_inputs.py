@@ -2,7 +2,7 @@
 
 Exit 1 is what main's "README tables" job reads as "the tables are out of date", so the run that never read a
 byte must not come back as 1: `--root` on a folder that is not a checkout, and `--adopt` on a patch that is not
-there, both ended in a FileNotFoundError traceback - exit 1 - before, which is the same answer a stale README.md
+there, both ended in a FileNotFoundError traceback - exit 1 - before, which is the same answer a stale ANDROID.md
 gives. The script's own docstring names 2 for "what it was given cannot be read", and `--font` on a path that is
 not there already exits 2 through ap.error, so this is one rule applied to its other two paths.
 
@@ -84,7 +84,7 @@ class RootTest(unittest.TestCase):
 
     def test_a_root_that_is_a_file_exits_2(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "README.md"
+            path = Path(tmp) / "ANDROID.md"
             path.write_text("# not a checkout\n", encoding="utf-8")
             code, out, err = run("--root", str(path), "--check")
             self.assertEqual(code, 2, err)
@@ -141,7 +141,7 @@ class RootTest(unittest.TestCase):
             root.mkdir()
             code, out, err = run("--root", str(root), "--check")
             self.assertEqual(code, 2, err)
-            for name in ("examples/", "README.md", "examples/README.md", "tools/readme_stats.py"):
+            for name in ("examples/", "ANDROID.md", "examples/README.md", "tools/readme_stats.py"):
                 with self.subTest(missing=name):
                     self.assertIn(name, err)
             self.assertEqual(out, "")
@@ -168,13 +168,13 @@ class RootTest(unittest.TestCase):
     def test_a_refused_root_writes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = valid(tmp)
-            # A tree whose tables are stale: a run that got as far as render() would rewrite README.md.
+            # A tree whose tables are stale: a run that got as far as render() would rewrite ANDROID.md.
             add(root, "tcl-c", tv("TCL C", "TCL"))
-            before = (root / "README.md").read_bytes()
+            before = (root / "ANDROID.md").read_bytes()
             (root / "examples" / "README.md").unlink()
             code, _, err = run("--root", str(root))
             self.assertEqual(code, 2, err)
-            self.assertEqual((root / "README.md").read_bytes(), before)
+            self.assertEqual((root / "ANDROID.md").read_bytes(), before)
 
 
 class AdoptTest(unittest.TestCase):
@@ -214,10 +214,10 @@ class AdoptTest(unittest.TestCase):
     ROW = "| `tcl-x/` | TCL X | Android TV 11 | notes |"
 
     def adopted(self, tmp, payload):
-        """(exit status, stdout, stderr, tv.json path, README.md bytes before) of --adopt on a patch holding these bytes."""
+        """(exit status, stdout, stderr, tv.json path, ANDROID.md bytes before) of --adopt on a patch holding these bytes."""
         root = valid(tmp)
         add(root, "tcl-x", None)
-        before = (root / "README.md").read_bytes()
+        before = (root / "ANDROID.md").read_bytes()
         patch = Path(tmp) / "pr.diff"
         patch.write_bytes(payload)
         code, out, err = run("--root", str(root), "--adopt", str(patch))
@@ -247,7 +247,7 @@ class AdoptTest(unittest.TestCase):
                 self.assertNotIn("Traceback", err)
                 self.assertEqual(out, "")
                 self.assertFalse(tv_json.exists())
-                self.assertEqual((Path(tmp) / "README.md").read_bytes(), before)
+                self.assertEqual((Path(tmp) / "ANDROID.md").read_bytes(), before)
 
     def test_the_root_is_judged_before_the_patch_is_applied(self):
         # A readable patch and a root with nothing of the repository in it: no tv.json may appear.
@@ -256,10 +256,10 @@ class AdoptTest(unittest.TestCase):
             add(root, "tcl-d", None)  # a folder with a list and no tv.json: what --adopt exists to write
             patch = Path(tmp) / "pr.diff"
             patch.write_text("| `tcl-d/` | TCL D | Android TV 11 | ads off |\n", encoding="utf-8")
-            (root / "README.md").unlink()
+            (root / "ANDROID.md").unlink()
             code, out, err = run("--root", str(root), "--adopt", str(patch))
             self.assertEqual(code, 2, err)
-            self.assertIn("README.md", err)
+            self.assertIn("ANDROID.md", err)
             self.assertFalse((root / "examples" / "tcl-d" / "tv.json").exists(), "the patch was applied anyway")
             self.assertEqual(out, "")
 

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  Oʻqing: <a href="README.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · Oʻzbekcha · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a>
+  Oʻqing: <a href="ANDROID.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · Oʻzbekcha · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@ Bu sahifa asosiy imkoniyatlarni va ulardan qanday foydalanishni koʻrsatadi. Har
 firmware versiyasining oʻz dasturlar roʻyxati va cheklovlari bor, shuning uchun avval televizoringizga oid
 maʼlumotlarni tekshiring.
 
-Farq boʻlsa, [inglizcha README](README.md) asosiy hisoblanadi. Har bir modelga oid izohlar
+Farq boʻlsa, [inglizcha README](ANDROID.md) asosiy hisoblanadi. Har bir modelga oid izohlar
 [qoʻllab-quvvatlanadigan televizorlar roʻyxatida](examples/README.md).
 
 > [!WARNING]
@@ -487,7 +487,7 @@ qamrab oladi. Matbuotdagi aks: 621 maqola (59 mamlakatdan) va YouTube hamda Bili
 
 Eng foydali hissa — televizoringizning tozalash roʻyxati; shunday qilib shu modelga ega keyingi kishi uni
 qayta kashf qilishi shart emas. Format va soʻragan sinovlarimiz [CONTRIBUTING.md](CONTRIBUTING.md) da.
-Kodlash agenti orqali hissa qoʻshyapsizmi? [AGENTS.md](AGENTS.md) unga xuddi shu qoidalarni beradi.
+Kodlash agenti orqali hissa qoʻshyapsizmi? [AGENTS.md](ANDROID-AGENTS.md) unga xuddi shu qoidalarni beradi.
 
 | Qanday yordam | Nima anglatadi |
 |---|---|

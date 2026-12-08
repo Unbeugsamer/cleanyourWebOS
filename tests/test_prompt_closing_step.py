@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMPT = (ROOT / "PROMPT.md").read_text(encoding="utf-8")
-AGENTS = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+AGENTS = (ROOT / "ANDROID-AGENTS.md").read_text(encoding="utf-8")
 
 
 def flat(text):

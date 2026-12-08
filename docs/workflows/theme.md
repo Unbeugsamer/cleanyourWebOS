@@ -20,7 +20,7 @@
    `rows_below_dock`, a rotation ("a new one every 20 minutes") against its
    `wallpaper_rotation_minutes`, and a licence ("CC BY, not MIT") against its `CREDITS.md`, which the
    folder then has to ship.
-5. Bump the count in the Themes feature row of every front page that states it: today `README.md` ("`N ship
+5. Bump the count in the Themes feature row of every front page that states it: today `ANDROID.md` ("`N ship
    in themes/`"), `README.de.md`, `README.nl.md`, `README.uk.md`, `README.tr.md`, `README.pt-BR.md`,
    `README.he.md`, `README.uz.md`, `README.fr.md`, `README.es.md` and `README.el.md` (the last seven in digits), each in its own words; the eleven are
    today's pages rather than the rule.
@@ -34,7 +34,7 @@
 6. A look that needs a new key is a launcher switch first, in its own PR.
 
 Then run the tests with the checkout's venv: `tools/venv/bin/python -m unittest discover -s tests -v`.
-[`README.md`'s by-hand block](../../README.md) builds it, and it is where `tools/requirements.txt` puts the
+[`ANDROID.md`'s by-hand block](../../ANDROID.md) builds it, and it is where `tools/requirements.txt` puts the
 `adb_shell` the suite imports - under the system `python3` those checks skip and the run still says OK. The
 picture, card and wallpaper checks need Pillow as well: `tools/requirements-perf.txt` adds it, and without it
 they are reported as skips, not failures.

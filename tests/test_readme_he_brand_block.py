@@ -8,11 +8,11 @@ PR #3405 recorded when it corrected the block by hand). A copy nobody reads drif
 within a day of lists landing: the page said `TCL · 82` against the grid's 83, `Xiaomi · 42` against 43
 and `Philips · 22` against 23, held `Toshiba · 5` after the fifth unit was written into that folder, kept
 `CHiQ · 2` in the grid where `FFalcon · 3` belongs, and left Challenger and CHiQ out of the two-list line
-- while README.md beside it was right and the whole suite was green.
+- while ANDROID.md beside it was right and the whole suite was green.
 
-The copy is read against README.md's block, not against `examples/*/tv.json`: a list PR adds its folder and
+The copy is read against ANDROID.md's block, not against `examples/*/tv.json`: a list PR adds its folder and
 changes nothing outside it (`docs/workflows/tv-list.md` step 5), so both pages lag together while one is
-open and a contributor stays green. The maintainer's regeneration moves README.md, and this then holds the
+open and a contributor stays green. The maintainer's regeneration moves ANDROID.md, and this then holds the
 hand copy to it in the same commit - the rule `tests/test_press_counts.py` applies to the story sentence
 beside the card.
 
@@ -28,7 +28,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-GENERATED = "README.md"
+GENERATED = "ANDROID.md"
 HAND = "README.he.md"
 # A grid cell: `[TCL](https://cleanyour.tv/tvs?q=TCL) · 83`.
 CELL = re.compile(r"\[([^\]]+)\]\(https://cleanyour\.tv/tvs\?q=[^)]*\) · (\d+)")

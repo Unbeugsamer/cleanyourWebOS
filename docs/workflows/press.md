@@ -9,7 +9,7 @@
    row for that address counts one article twice - a short link redirects to the permalink, so put the
    permalink in the row that is already there.
 2. Update the counts in every place `tests/test_press_counts.py` checks: the `docs/PRESS.md` intro line, its
-   index line, the card's alt text in every `README*.md` that shows `docs/card.jpg` - today `README.md` ("and N
+   index line, the card's alt text in every `README*.md` that shows `docs/card.jpg` - today `ANDROID.md` ("and N
    more: N articles from N countries"), the Dutch `README.nl.md` ("nog N media: N artikelen uit N landen") and
    the German `README.de.md` ("und N weitere: N Artikel aus N Ländern"), the Ukrainian
    `README.uk.md` ("та ще N видань: N статей із N країн") and the Turkish `README.tr.md`
@@ -35,7 +35,7 @@
    page that writes none is not judged. That paragraph is also read on the front pages that have it without
    the card: `README.pt-BR.md`, the Hebrew `README.he.md`, the Uzbek `README.uz.md`, the French
    `README.fr.md`, the Spanish `README.es.md` and the Greek `README.el.md` show no `docs/card.jpg`, so their
-   numbers are held to `README.md`'s alt text and to `docs/PRESS.md` on their own, and their coverage clause
+   numbers are held to `ANDROID.md`'s alt text and to `docs/PRESS.md` on their own, and their coverage clause
    has to open with a colon like the others ("A repercussão: 412 artigos ...", "סיקור בתקשורת: 412 כתבות ...",
    "Matbuotdagi aks: 412 maqola ...", "La couverture médiatique : 534 articles ..."), since that colon is
    what the reader cuts the three numbers at.
@@ -59,7 +59,7 @@
    the count fails as "the intro says 229 videos and the Videos section holds 230 rows".
 
 Then run the tests with the checkout's venv: `tools/venv/bin/python -m unittest discover -s tests -v`.
-[`README.md`'s by-hand block](../../README.md) builds it, and it is where `tools/requirements.txt` puts the
+[`ANDROID.md`'s by-hand block](../../ANDROID.md) builds it, and it is where `tools/requirements.txt` puts the
 `adb_shell` the suite imports - under the system `python3` those checks skip and the run still says OK. The
 picture, card and wallpaper checks need Pillow as well: `tools/requirements-perf.txt` adds it, and without it
 they are reported as skips, not failures.

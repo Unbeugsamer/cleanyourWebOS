@@ -17,7 +17,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-AGENTS = ROOT / "AGENTS.md"
+AGENTS = ROOT / "ANDROID-AGENTS.md"
 WORKFLOWS = ROOT / "docs" / "workflows"
 CI = ROOT / ".github" / "workflows" / "ci.yml"
 GRADLE = ROOT / "launcher" / "app" / "build.gradle"
@@ -246,9 +246,9 @@ class AgentsEntryPointsTest(unittest.TestCase):
                 self.assertIn("@AGENTS.md", [l.strip() for l in lines], f"{name} must import AGENTS.md")
 
     def test_people_docs_point_at_it(self):
-        for name in ("README.md", "CONTRIBUTING.md"):
+        for name, guide in (("README.md", "AGENTS.md"), ("ANDROID.md", "ANDROID-AGENTS.md")):
             with self.subTest(file=name):
-                self.assertIn("](AGENTS.md)", (ROOT / name).read_text(encoding="utf-8"))
+                self.assertIn(f"]({guide})", (ROOT / name).read_text(encoding="utf-8"))
 
     def test_cleaning_a_tv_comes_first(self):
         body = text()

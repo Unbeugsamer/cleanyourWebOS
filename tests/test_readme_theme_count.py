@@ -1,6 +1,6 @@
 """The front page's theme count matches the themes/ folder, on every front page.
 
-README.md's feature table answers "what can I get without a rebuild?" with a themes row, and that
+ANDROID.md's feature table answers "what can I get without a rebuild?" with a themes row, and that
 row carries a number: "eleven ship in themes/". The number is a claim about the tree, and nothing read
 it: it was written when themes/ held five folders (aurora, default, dussehra, scenes, six-columns)
 and stayed at five while glass and ruska were added, so the page offered a reader two fewer looks
@@ -50,7 +50,7 @@ twenty-eight - reached the pages this check could see and never this one. The pa
 digits now ("28 ta tema"), the shape README.tr.md and README.pt-BR.md use, so the classifier no longer
 sits between the number and the link, and the page is in the pin below.
 
-That one table is what README.md's row is read through too. The row had a twelve-word table of its own
+That one table is what ANDROID.md's row is read through too. The row had a twelve-word table of its own
 while the sentences were read through one that carries twenty, and the two agreed only while themes/
 held twelve: the thirteenth theme, "thirteen ship in themes/", is what docs/workflows/theme.md step 5
 tells its author to write, and the row's reader answered "the Themes row states no count" for it - a
@@ -70,7 +70,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 THEMES = ROOT / "themes"
-FRONT = ROOT / "README.md"
+FRONT = ROOT / "ANDROID.md"
 
 # The row is `| **Themes** | ... N ship in [`themes/`](themes/)`. A count written as a word or as
 # digits is accepted, so rewording the cell stays free as long as the number is still there.
@@ -161,8 +161,8 @@ def theme_folders(root=THEMES):
 
 
 def front_pages(root=ROOT):
-    """Every front page: README.md and the translations beside it."""
-    return sorted(p for p in root.glob("README*.md") if p.is_file())
+    """Every front page: ANDROID.md and the translations beside it."""
+    return sorted(p for p in [root / "ANDROID.md", *root.glob("README.*.md")] if p.is_file())
 
 
 def claims(text):
@@ -186,7 +186,7 @@ def claims(text):
 class ReadmeThemeCountTest(unittest.TestCase):
     def test_the_count_names_every_theme(self):
         row = themes_row(FRONT.read_text(encoding="utf-8"))
-        self.assertIsNotNone(row, "README.md has no `| **Themes** |` feature row any more")
+        self.assertIsNotNone(row, "ANDROID.md has no `| **Themes** |` feature row any more")
         claimed = count_in(row)
         self.assertIsNotNone(claimed, f"the Themes row states no count: {row}")
         shipped = theme_folders()
@@ -225,7 +225,7 @@ class ReadmeThemeCountTest(unittest.TestCase):
         # README.es.md is the tenth, stating its count in digits ("29 temas"), and README.el.md the eleventh
         # ("33 θέματα").
         self.assertEqual(sorted(set(stating)),
-                         ["README.de.md", "README.el.md", "README.es.md", "README.fr.md", "README.he.md", "README.md", "README.nl.md",
+                         ["ANDROID.md", "README.de.md", "README.el.md", "README.es.md", "README.fr.md", "README.he.md", "README.nl.md",
                           "README.pt-BR.md", "README.tr.md", "README.uk.md", "README.uz.md"],
                          "the front pages that state the theme count are not the eleven that did: "
                          f"{sorted(set(stating))}")
@@ -259,7 +259,7 @@ class CountTest(unittest.TestCase):
             (root / "aurora").mkdir()
             (root / "aurora" / "config.json").write_text("{}", encoding="utf-8")
             (root / "wallpapers").mkdir()  # a picture dump, not a theme
-            (root / "README.md").write_text("not a folder", encoding="utf-8")
+            (root / "ANDROID.md").write_text("not a folder", encoding="utf-8")
             self.assertEqual(["aurora"], theme_folders(root))
 
     def test_a_translated_sentence_is_read(self):
@@ -383,11 +383,11 @@ class CountTest(unittest.TestCase):
     def test_every_front_page_in_a_stand_in_tree_is_walked(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "README.md").write_text("eleven ship in [`themes/`](themes/)", encoding="utf-8")
+            (root / "ANDROID.md").write_text("eleven ship in [`themes/`](themes/)", encoding="utf-8")
             (root / "README.de.md").write_text("Zehn liegen in [`themes/`](themes/)", encoding="utf-8")
             (root / "docs").mkdir()
             (root / "docs" / "README.other.md").write_text("nothing", encoding="utf-8")
-            self.assertEqual(["README.de.md", "README.md"],
+            self.assertEqual(["ANDROID.md", "README.de.md"],
                              [p.name for p in front_pages(root)])
 
     def test_a_page_that_names_one_too_few_is_refused(self):

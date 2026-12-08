@@ -1,10 +1,10 @@
 """The front page and its translations link each other.
 
-A translation is only useful if a reader can reach it. README.md is the page everyone lands on, and
+A translation is only useful if a reader can reach it. ANDROID.md is the page everyone lands on, and
 each translation opens with a line that offers the other languages, so a language added to one of
 them and not to the rest leaves readers of that language without a way through. Nothing read those
 links before: README.vi.md was linked from the two other translations and from nowhere on
-README.md.
+ANDROID.md.
 
 Every translation is found by its file name, so a fourth one is covered without touching this test.
 Nothing here reads the prose, so translating or rewording any page stays free.
@@ -17,7 +17,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FRONT = "README.md"
+FRONT = "ANDROID.md"
 TRANSLATION = re.compile(r"^README\.[A-Za-z][A-Za-z-]*\.md$")
 # `[text](target)` and `href="target"`, the two shapes the language rows use.
 LINK = re.compile(r"\]\(([^)\s]+)\)|href=\"([^\"]+)\"")
@@ -57,7 +57,7 @@ class ReadmeTranslationsTest(unittest.TestCase):
     def test_the_front_page_links_every_translation(self):
         text = (ROOT / FRONT).read_text(encoding="utf-8")
         self.assertEqual([], missing(translations(), text),
-                         "README.md does not link every translation its readers can open")
+                         "ANDROID.md does not link every translation its readers can open")
 
     def test_every_translation_links_the_front_page_and_the_others(self):
         every = [FRONT] + translations()
@@ -86,7 +86,7 @@ class LinkReaderTest(unittest.TestCase):
         self.assertEqual(set(), links("[site](https://cleanyour.tv) [mail](mailto:a@b) [#top](#top)"))
 
     def test_a_missing_language_is_reported(self):
-        text = "[English](README.md) · [日本語](README.ja.md)"
+        text = "[English](ANDROID.md) · [日本語](README.ja.md)"
         self.assertEqual(["README.vi.md"], missing([FRONT, "README.ja.md", "README.vi.md"], text))
 
     def test_a_page_that_links_nothing_reports_everything(self):

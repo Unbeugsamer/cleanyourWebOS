@@ -28,3 +28,19 @@ Vor jedem realen Test Profil, Einverständnis, getestete Operationen, erreichbar
 Pro Versuch nur eine Operation ändern. Gerät/Build, App-Version, Quelle, Netzwerkbedingungen, Bild-/Energiezustand und Messmethode festhalten. Unter gleichen Bedingungen Baseline und Änderung mit gepaarten A/B-Durchläufen abwechseln, anschließend zur Baseline zurückmessen. Geplante Wiederholungen, Messzeitpunkte und Ausschlusskriterien vorher festlegen. Pro App getrennt Kaltstart (definierter Neustart oder dokumentierter erster Start) und Warmstart (dokumentierter Cache-/Vordergrundzustand) messen. Menülatenz von physischem Tastendruck bis sichtbarer Interaktionsbereitschaft per lokaler Zeit-/Videoauswertung erfassen. Inhalte und Kontodaten aus Aufnahmen fernhalten.
 
 Stichprobengröße, Median, Streuung, Ausfälle und bei ausreichenden Proben obere Perzentile ausweisen. CPU/RAM/PSS, Speicherdruck, Swap-Aktivität, Hintergrundprozesse, Netzfehler/-wiederholungen, eARC-Aussetzer, OOM, Neustarts und Standby-Verhalten nur aus nachgewiesenen Quellen melden. Beobachtung und theoretischen Mechanismus trennen. Aus nicht zugänglichen Zählern keine Ressourceneinsparung ableiten. Speichern von Screenrecordings und Nutzungsdaten bleibt lokal und opt-in. [Recovery](RECOVERY.md)
+
+## Bisherige Regressionsergebnisse
+
+Der dokumentierte Phase-1-Lauf auf Commit `13e136a2` prüfte die erhaltene Android-Codebasis und deren Dokumentation. Von 4.069 Python-Tests waren 3.951 erfolgreich. Die README-Tabellenprüfung war erfolgreich. Beim Cloud-Onboarding bestanden zudem 344 Android-Launcher-Unit-Tests. Dieser Build wurde mit Lint und der Android-APK-Größenprüfung geprüft. Die Ergebnisse enthalten keinen Nachweis für eine Funktion des webOS-Ports oder die Kompatibilität des Zielgeräts.
+
+Die 118 übersprungenen Tests im Python-Lauf verteilen sich wie folgt:
+
+| Kategorie | Übersprungen | Voraussetzung |
+| --- | ---: | --- |
+| Bild-, Font- und Farbprofilprüfungen | 74 | Optionales Pillow, bei einzelnen Tests mit LittleCMS |
+| PowerShell-Skripte | 36 | PowerShell, bei einzelnen Tests Windows PowerShell |
+| Windows-Dateisystemverhalten | 6 | Windows-spezifische Pfad-, Freigabe- oder ACL-Semantik |
+| macOS-Netzwerkhinweis | 1 | macOS |
+| Trace-Auswertung | 1 | Optionales Perfetto und eine bereitgestellte Trace-Datei |
+
+Der Android-Tabellengenerator pflegt die [Android-Referenz](../ANDROID.md), die dafür vorgesehenen Übersetzungen und den Geräteindex. Die webOS-Projektübersicht ist redaktionell gepflegt.

@@ -2,7 +2,7 @@
 
 <p align="center"><a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV — מסך בית נקי מפרסומות לטלוויזיה" width="800"></a></p>
 
-<p align="center" dir="ltr"><a href="README.md">English</a> · <strong lang="he" dir="rtl">עברית</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a></p>
+<p align="center" dir="ltr"><a href="ANDROID.md">English</a> · <strong lang="he" dir="rtl">עברית</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a></p>
 
 <p align="center">
   <a href="https://github.com/Gathin23/cleanyourtv/stargazers"><img src="https://img.shields.io/github/stars/Gathin23/cleanyourtv?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="כוכבים ב־GitHub"></a>
@@ -385,7 +385,7 @@ ADB ברשת ביציאה 5555 אינו מוצפן. בחלק מהטלוויזי�
 
 התרומה השימושית ביותר היא רשימת השבתה שנבדקה על דגם הטלוויזיה שלכם. אפשר גם לשפר את מסך הבית או את ההנחיות לעוזר הקוד. אם בניתם מסך בית, ערכת עיצוב, כלי או גרסה לפלטפורמה אחרת על בסיס הפרויקט, אפשר להוסיף אותם ל־[SHOWCASE.md](SHOWCASE.md).
 
-[מדריך תרומה ובדיקות](CONTRIBUTING.md) · [הנחיות לעוזרי קוד](AGENTS.md)
+[מדריך תרומה ובדיקות](CONTRIBUTING.md) · [הנחיות לעוזרי קוד](ANDROID-AGENTS.md)
 
 <a href="https://github.com/Gathin23/cleanyourtv/graphs/contributors"><img src="https://contrib.rocks/image?repo=Gathin23/cleanyourtv&columns=16&max=400" alt="התורמים לפרויקט"></a>
 

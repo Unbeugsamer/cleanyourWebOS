@@ -1,7 +1,7 @@
 """The launcher's language count is read on every front page that states it, not only the generated ones.
 
 The card's alt text and the `| **31 languages** |` feature row both carry the number of languages the
-launcher ships, and `tools/gen_tables.py` writes it for the pages in its TRANSLATIONS map (README.md,
+launcher ships, and `tools/gen_tables.py` writes it for the pages in its TRANSLATIONS map (ANDROID.md,
 README.nl.md, README.de.md, README.uk.md, README.tr.md) and for `tools/readme_stats.py`'s STATS, which
 the pictures are drawn from. Two more front pages state the same number in that row and carry neither
 the card nor the marker the generator looks for: README.he.md and README.pt-BR.md. Nothing writes them
@@ -42,11 +42,11 @@ RECIPE = ROOT / "docs" / "workflows" / "translation.md"
 
 # The pages that state how many languages the launcher ships, and the word each one states it in. The
 # five above the last three are the pages tools/gen_tables.py writes (its TRANSLATIONS map, plus
-# README.md); README.he.md and README.pt-BR.md are the hand-kept pair this file was written for, and
+# ANDROID.md); README.he.md and README.pt-BR.md are the hand-kept pair this file was written for, and
 # README.uz.md is the page it could not see: its word is `til`, not the Turkish `dil` the table carries,
 # so the cover test below - which reads a row written in one of these words - passed over it.
 LANG_ROW = {
-    "README.md": "languages",
+    "ANDROID.md": "languages",
     "README.de.md": "Sprachen",
     "README.el.md": "γλώσσες",
     "README.es.md": "idiomas",
@@ -65,8 +65,8 @@ ROW = re.compile(r"^\| \*\*(\d+) ([^*|\n]+?)\*\* \|", re.M)
 
 
 def front_pages(root=ROOT):
-    """Every front page: README.md and the translations beside it."""
-    return sorted(p for p in root.glob("README*.md") if p.is_file())
+    """Every front page: ANDROID.md and the translations beside it."""
+    return sorted(p for p in [root / "ANDROID.md", *root.glob("README.*.md")] if p.is_file())
 
 
 # Ukrainian inflects the noun by the number: 1, 21, 31 мова; 2-4, 22-24, 32-34 мови; 5-20, 25-30 мов.
@@ -247,11 +247,11 @@ class TheReader(unittest.TestCase):
     def test_the_front_pages_are_walked(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "README.md").write_text("| **1 languages** | x |", encoding="utf-8")
+            (root / "ANDROID.md").write_text("| **1 languages** | x |", encoding="utf-8")
             (root / "README.he.md").write_text("| **1 שפות** | x |", encoding="utf-8")
             (root / "docs").mkdir()
             (root / "docs" / "README.other.md").write_text("nothing", encoding="utf-8")
-            self.assertEqual(["README.he.md", "README.md"],
+            self.assertEqual(["ANDROID.md", "README.he.md"],
                              [p.name for p in front_pages(root)])
 
 

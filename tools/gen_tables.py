@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes the TV tables, the brand grid and the counts from each examples/<folder>/tv.json.
 
-    gen_tables.py [--root DIR]                 rewrite README.md, the translated READMEs that carry its brand
+    gen_tables.py [--root DIR]                 rewrite ANDROID.md, the translated READMEs that carry its brand
                                                block, examples/README.md and tools/readme_stats.py
     gen_tables.py --check                      write nothing; exit 1 when a file is out of date
     gen_tables.py --font Fredoka.ttf           also redraw docs/stats.png and docs/card.jpg if a count moved
@@ -24,7 +24,7 @@ line). One optional key: "readme_os", a README table's OS cell when it is not "o
 folders in the same order, alphabetical by "tv" (case ignored), so a brand's models sit together.
 
 The full table lives in examples/README.md between <!-- tv-table:start ... --> and <!-- tv-table:end -->.
-README.md has no table of its own: its brand grid (the TOP brands with the most lists, linked to the site's
+ANDROID.md has no table of its own: its brand grid (the TOP brands with the most lists, linked to the site's
 search, and the rest in a <details>) sits between <!-- tv-brands:start ... --> and <!-- tv-brands:end -->.
 README.nl.md, README.de.md, README.uk.md and README.tr.md carry the same brand block and the same counts in
 their own words ("N tv-modellen · B merken · L talen · ", "N TV-Modelle · B Marken · L Sprachen · ",
@@ -67,7 +67,7 @@ WIDTH = 120  # the brand lines under the grid wrap before this many characters
 TOP = 30  # brands in the README's grid
 COLUMNS = 6  # the grid's columns: 30 brands make 5 rows
 SEARCH = "https://cleanyour.tv/tvs?q="  # the site's TV search; a brand cell links to its results
-# The three words README.md states its counts in, in the order the card's alt text gives them.
+# The three words ANDROID.md states its counts in, in the order the card's alt text gives them.
 WORDS = ("TV models", "brands", "languages")
 README_HEADER = ["| TV | OS |", "|---|---|"]
 EXAMPLES_HEADER = ["| Folder | TV | OS | Notes |", "|---|---|---|---|"]
@@ -286,7 +286,7 @@ def stats(text, entries, root):
     return text
 
 
-OWNED = ("README.md", "examples/README.md", "tools/readme_stats.py")
+OWNED = ("ANDROID.md", "examples/README.md", "tools/readme_stats.py")
 # The translated READMEs that carry the brand block too, written when the file is there - and the three
 # words each of them states its counts in, for the card's alt text ("345 TV models · 93 brands · 29
 # languages · ") and the "| **29 languages** |" row. The brand block is generated, so those numbers have
@@ -295,7 +295,7 @@ OWNED = ("README.md", "examples/README.md", "tools/readme_stats.py")
 # English words. A page listed here without its words would drift the same way, so
 # tests/test_gen_tables_translated_counts.py reads them - and holds every page that carries the markers to
 # being written, which is how README.de.md came here: it copied the block by hand when the German page
-# landed, so its grid said "Xiaomi · 32" and "+49 more brands" over 97 brands while README.md said 34 and
+# landed, so its grid said "Xiaomi · 32" and "+49 more brands" over 97 brands while ANDROID.md said 34 and
 # +53, and no run moved it.
 TRANSLATIONS = {"README.nl.md": ("tv-modellen", "merken", "talen"),
                 "README.de.md": ("TV-Modelle", "Marken", "Sprachen"),
@@ -320,7 +320,7 @@ def render(root, texts=None):
     paths = list(OWNED) + [p for p in TRANSLATIONS if (texts or {}).get(p) or (root / p).is_file()]
     now = {p: (texts or {}).get(p) or (root / p).read_text(encoding="utf-8") for p in paths}
     out = {p: readme(now[p], entries, root, p, TRANSLATIONS.get(p, WORDS))
-           for p in ["README.md"] + paths[len(OWNED):]}
+           for p in ["ANDROID.md"] + paths[len(OWNED):]}
     out["examples/README.md"] = between(now["examples/README.md"], "tv-table", examples_rows(entries),
                                         "examples/README.md")
     out["tools/readme_stats.py"] = stats(now["tools/readme_stats.py"], entries, root)
@@ -332,7 +332,7 @@ def stale(root):
     return [p for p, text in render(root).items() if (root / p).read_text(encoding="utf-8") != text]
 
 
-# --adopt: an old-style PR carries its rows in README.md and examples/README.md instead of a tv.json.
+# --adopt: an old-style upstream PR carries its rows in README.md and examples/README.md instead of a tv.json.
 EXAMPLES_ROW = re.compile(r"^\| `([A-Za-z0-9][A-Za-z0-9._-]*)/` \| (.+?) \| (.+?) \| (.+) \|$")
 README_ROW = re.compile(r"^\| (.+?) \| (.+?) \|$")
 
@@ -355,7 +355,7 @@ def publish(root, pages):
 
     Path.write_text() opens the file before it writes, so a page it cannot finish - a full disk, a
     read-only checkout, a file another process holds open - is left cut short under the name the
-    repository ships it at. On README.md that is the front page cut to whatever the write got to, a
+    repository ships it at. On ANDROID.md that is the front page cut to whatever the write got to, a
     traceback and exit 1, the code --check keeps for "the tables are out of date"; the page then has to
     be restored from git before the run can even be read. A write that stopped halfway through the set
     was the other half of it: the pages before it held the new counts, the ones after it the old ones,
@@ -485,7 +485,7 @@ def adopt(root, patch_text):
         # that says so.
         head = wrote()
         raise Problem("\n".join(head + ["These rows were not applied:"] + stale_rows + [
-            "The tables were not regenerated, so README.md and examples/README.md still hold the rows they "
+            "The tables were not regenerated, so ANDROID.md and examples/README.md still hold the rows they "
             "had" + (" and this checkout now answers --check with 1" if out else "") + ". Move that row's change into its tv.json by "
             "hand, then run python3 tools/gen_tables.py again."]))
     return out

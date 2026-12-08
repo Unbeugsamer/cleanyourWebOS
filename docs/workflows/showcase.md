@@ -21,7 +21,7 @@
    features, Made for one TV or brand, Ports to older Android), at the end of that group's table.
 2. Bump the count by one everywhere it is stated: `SHOWCASE.md` opens with an `N projects so far.` line,
    and the "Built something on top?" row carries the same number on eight translated front pages -
-   `README.md` ("... projects already live") and `README.pt-BR.md` ("que já reúne ... projetos") spell it
+   `ANDROID.md` ("... projects already live") and `README.pt-BR.md` ("que já reúne ... projetos") spell it
    in words, while `README.de.md`, `README.nl.md`, `README.uk.md`, `README.uz.md`, `README.fr.md`,
    `README.es.md` and `README.el.md` write it in digits, the shape a German compound or an Uzbek classified numeral cannot be
    read out of. `tests/test_showcase_project_count.py` counts the rows and reads every page in its
@@ -50,7 +50,7 @@
    link at that commit rather than at the branch, so the row keeps working after the project moves.
 
 Then run the tests with the checkout's venv: `tools/venv/bin/python -m unittest discover -s tests -v`.
-[`README.md`'s by-hand block](../../README.md) builds it, and it is where `tools/requirements.txt` puts the
+[`ANDROID.md`'s by-hand block](../../ANDROID.md) builds it, and it is where `tools/requirements.txt` puts the
 `adb_shell` the suite imports - under the system `python3` those checks skip and the run still says OK. The
 picture, card and wallpaper checks need Pillow as well: `tools/requirements-perf.txt` adds it, and without it
 they are reported as skips, not failures.

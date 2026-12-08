@@ -36,8 +36,8 @@ def flat(text):
 
 def pages():
     """The pages an owner reads: the READMEs and the other top-level guides, docs/ and the lists."""
-    found = sorted(ROOT.glob("README*.md"))
-    found += [ROOT / "PROMPT.md", ROOT / "AGENTS.md", ROOT / "CONTRIBUTING.md"]
+    found = [ROOT / "ANDROID.md", *sorted(ROOT.glob("README.*.md"))]
+    found += [ROOT / "PROMPT.md", ROOT / "ANDROID-AGENTS.md", ROOT / "CONTRIBUTING.md"]
     found += sorted(ROOT.glob("tools/*.md")) + sorted((ROOT / "docs").rglob("*.md"))
     found += sorted(p for p in (ROOT / "examples").rglob("*") if p.suffix in (".txt", ".md"))
     return found
@@ -102,7 +102,7 @@ class TheSweep(unittest.TestCase):
 
     def test_the_sweep_reads_the_notes_and_the_readme(self):
         read = pages()
-        for page in (TROUBLE, SABRINA, ROOT / "README.md"):
+        for page in (TROUBLE, SABRINA, ROOT / "ANDROID.md"):
             self.assertIn(page, read)
 
 

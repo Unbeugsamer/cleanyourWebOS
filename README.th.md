@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  อ่านเป็นภาษา: <a href="README.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · ภาษาไทย
+  อ่านเป็นภาษา: <a href="ANDROID.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · ภาษาไทย
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 
 เชื่อมต่อกับ Android TV หรือ Google TV ผ่านเครือข่ายภายในบ้าน เพื่อปิดแอปที่ติดมากับเครื่อง โฆษณา และตัวเก็บข้อมูลการใช้งานที่คุณไม่ต้องการ แล้วติดตั้งลอนเชอร์ที่เรียบง่ายแทนหน้าโฮมเดิม ไม่ต้องรูท ไม่ต้องแฟลชเฟิร์มแวร์ และไม่ต้องใช้สาย เครื่องมือใช้วิธี "ปิดใช้งาน" แทนการลบแอป และมีสคริปต์กู้คืนไว้ให้
 
-หน้านี้อธิบายภาพรวมและวิธีใช้ แอปที่ติดมากับเครื่องและข้อจำกัดต่างกันไปตามรุ่น ภูมิภาค และเฟิร์มแวร์ ดังนั้นโปรดตรวจสอบกับทีวีของคุณเองก่อนลงมือ หากเนื้อหาในฉบับแปลนี้ไม่ตรงกับ [README ภาษาอังกฤษ](README.md) ให้ยึดฉบับภาษาอังกฤษเป็นหลัก ส่วนบันทึกของแต่ละรุ่นอยู่ใน [รายชื่อรุ่นทีวี](examples/README.md)
+หน้านี้อธิบายภาพรวมและวิธีใช้ แอปที่ติดมากับเครื่องและข้อจำกัดต่างกันไปตามรุ่น ภูมิภาค และเฟิร์มแวร์ ดังนั้นโปรดตรวจสอบกับทีวีของคุณเองก่อนลงมือ หากเนื้อหาในฉบับแปลนี้ไม่ตรงกับ [README ภาษาอังกฤษ](ANDROID.md) ให้ยึดฉบับภาษาอังกฤษเป็นหลัก ส่วนบันทึกของแต่ละรุ่นอยู่ใน [รายชื่อรุ่นทีวี](examples/README.md)
 
 **ใช้ทีวี Samsung, LG, Roku, Vizio หรือ Hisense VIDAA?** CleanYourTV ใช้กับทีวีเหล่านี้ไม่ได้ แต่คุณปิดการติดตามด้วยรีโมตได้ทีละขั้นที่ [cleanyour.tv/not-android](https://cleanyour.tv/not-android)
 
@@ -105,7 +105,7 @@ Android TV มีช่องทางดีบักเหมือนมือ
 | **ทีวี TCL บางรุ่นในตลาดจีน** | ปฏิเสธการติดตั้งลอนเชอร์ทุกตัว ในรายการของรุ่นเหล่านั้นมีบอกไว้ที่ส่วนหัว |
 | **Samsung (Tizen), LG (webOS), Roku, Vizio, Hisense VIDAA** | ไม่รองรับ (ไม่มี ADB) ปิดการติดตามแทน: [cleanyour.tv/not-android](https://cleanyour.tv/not-android) ดู [SHOWCASE.md](SHOWCASE.md#other-platforms-fire-tv-and-lg-webos) สำหรับพอร์ตบน webOS สี่โปรเจกต์ และ [docs/devices/samsung-tizen.md](docs/devices/samsung-tizen.md) สำหรับสิ่งที่ Samsung รุ่นปี 2021 ตอบกลับผ่าน Wi-Fi (ไม่มี ADB จึงไม่มี `pm disable-user`) ถ้าคุณกำลังชั่งใจเรื่องพอร์ตบน Tizen ส่วน LG webOS 26 ดู [docs/devices/lg-webos.md](docs/devices/lg-webos.md) ซึ่งครอบคลุมการตั้งค่าและการกรอง DNS พร้อมกฎไฟร์วอลล์กันตัว resolver อื่น |
 
-รายการที่ผู้ร่วมพัฒนาทดสอบแล้ว มีหนึ่งโฟลเดอร์ต่อหนึ่งรุ่นใน [`examples/`](examples/) แบรนด์ที่มีรายการมากที่สุด เช่น TCL, Sony, Xiaomi, Philips, Hisense และ Skyworth ส่วนตารางแบรนด์ฉบับเต็มพร้อมจำนวนล่าสุดอยู่ใน [README ภาษาอังกฤษ](README.md)
+รายการที่ผู้ร่วมพัฒนาทดสอบแล้ว มีหนึ่งโฟลเดอร์ต่อหนึ่งรุ่นใน [`examples/`](examples/) แบรนด์ที่มีรายการมากที่สุด เช่น TCL, Sony, Xiaomi, Philips, Hisense และ Skyworth ส่วนตารางแบรนด์ฉบับเต็มพร้อมจำนวนล่าสุดอยู่ใน [README ภาษาอังกฤษ](ANDROID.md)
 
 **หาทีวีของคุณ:** ค้นที่ [cleanyour.tv/tvs](https://cleanyour.tv/tvs) หรือดูตารางเต็มใน [examples/README.md](examples/README.md)
 
@@ -402,11 +402,11 @@ TV_HOST=192.168.1.50 tools/venv/bin/python -I tools/check.py examples/<your tv>/
 
 วันที่ 17 ตุลาคม 2026 ฉันโพสต์[ภาพก่อนและหลัง](https://x.com/gathint/status/2111379569030939102)ของทีวีที่บ้านพ่อแม่ ซึ่ง Claude Code ล้างให้ผ่าน Wi-Fi โพสต์นั้นเข้าถึงหลายล้านวิว คนเริ่มทำแบบเดียวกันกับทีวีของตัวเอง และคำตอบของพวกเขากลายเป็นรายการใน repo นี้ รายการสำหรับทีวีกว่าร้อยรุ่นจากผู้ร่วมพัฒนากว่าสองร้อยคนในสี่วันแรก repo นี้เคยชื่อ tv-vibehack จนถึงวันที่ 19 ลิงก์เก่ายังใช้ได้
 
-หลังจากนั้นสองสัปดาห์ มันเป็น repository ที่มาแรงอันดับ 1 บน GitHub ประจำสัปดาห์ 19 ถึง 25 ตุลาคม บทความข่าวและวิดีโอที่พูดถึงโปรเจกต์ทั้งหมดรวบรวมไว้ใน [docs/PRESS.md](docs/PRESS.md) ส่วนตัวเลขล่าสุดของรายการทีวี แบรนด์ และภาษา ดูได้ใน [README ภาษาอังกฤษ](README.md)
+หลังจากนั้นสองสัปดาห์ มันเป็น repository ที่มาแรงอันดับ 1 บน GitHub ประจำสัปดาห์ 19 ถึง 25 ตุลาคม บทความข่าวและวิดีโอที่พูดถึงโปรเจกต์ทั้งหมดรวบรวมไว้ใน [docs/PRESS.md](docs/PRESS.md) ส่วนตัวเลขล่าสุดของรายการทีวี แบรนด์ และภาษา ดูได้ใน [README ภาษาอังกฤษ](ANDROID.md)
 
 ## ร่วมพัฒนา
 
-การช่วยที่มีประโยชน์ที่สุดคือรายการล้างแอปขยะสำหรับทีวีของคุณ เพื่อให้คนถัดไปที่ใช้รุ่นเดียวกันไม่ต้องค้นพบทุกอย่างใหม่ [CONTRIBUTING.md](CONTRIBUTING.md) มีรูปแบบและการทดสอบที่เราขอ ร่วมพัฒนาผ่านผู้ช่วยเขียนโค้ด? [AGENTS.md](AGENTS.md) ให้กฎเดียวกันกับมัน
+การช่วยที่มีประโยชน์ที่สุดคือรายการล้างแอปขยะสำหรับทีวีของคุณ เพื่อให้คนถัดไปที่ใช้รุ่นเดียวกันไม่ต้องค้นพบทุกอย่างใหม่ [CONTRIBUTING.md](CONTRIBUTING.md) มีรูปแบบและการทดสอบที่เราขอ ร่วมพัฒนาผ่านผู้ช่วยเขียนโค้ด? [AGENTS.md](ANDROID-AGENTS.md) ให้กฎเดียวกันกับมัน
 
 | วิธีช่วย | ความหมาย |
 |---|---|

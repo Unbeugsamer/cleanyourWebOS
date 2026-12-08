@@ -41,14 +41,14 @@
 7. Check the size gate before you push. A language's strings ship in the release APK, and that APK has to
    stay under 589,824 B (576 KB): `launcher/app/build/outputs/apk/release/app-release.apk`, measured with
    `stat -c %s` on Linux or `stat -f %z` on macOS, and checked by the "Launcher build and unit tests" job
-   on every pull request. `README.md` quotes the launcher at about 575 KB, so a full language can be the
+   on every pull request. `ANDROID.md` quotes the launcher at about 575 KB, so a full language can be the
    difference between green and a failed build. A language that does not fit is a maintainer decision, not
    something to land by dropping strings ([#1271](https://github.com/Gathin23/cleanyourtv/issues/1271)).
 8. Build the launcher, set the TV's language (Android 13+: `tools/tv.py 'cmd locale set-app-locales com.gathin.tvhome --locales <tag>'`)
    and attach a screenshot. Right-to-left languages mirror the layout like Hebrew; `tests/test_hebrew_resources.py`
    checks that `layout-iw` keeps every view.
 9. The language count moves with the folder. Five front pages state it in the card's alt text and in the
-   `| **N languages** |` row - `README.md`, `README.nl.md`, `README.de.md`, `README.uk.md` and
+   `| **N languages** |` row - `ANDROID.md`, `README.nl.md`, `README.de.md`, `README.uk.md` and
    `README.tr.md` - and `tools/readme_stats.py`'s `STATS` carries it for the pictures, so a language added
    without them leaves those pages and the card claiming the old number. Six more state it in that row
    alone, in digits: `README.he.md`, `README.pt-BR.md`, `README.uz.md`, `README.fr.md`, `README.es.md` and `README.el.md`. None of the six carries the
@@ -64,7 +64,7 @@
    exits 1 until they agree.
 
 Then run the tests with the checkout's venv: `tools/venv/bin/python -m unittest discover -s tests -v`.
-[`README.md`'s by-hand block](../../README.md) builds it, and it is where `tools/requirements.txt` puts the
+[`ANDROID.md`'s by-hand block](../../ANDROID.md) builds it, and it is where `tools/requirements.txt` puts the
 `adb_shell` the suite imports - under the system `python3` those checks skip and the run still says OK. The
 picture, card and wallpaper checks need Pillow as well: `tools/requirements-perf.txt` adds it, and without it
 they are reported as skips, not failures.

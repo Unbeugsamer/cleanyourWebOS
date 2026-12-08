@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · 日本語 · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a>
+  <a href="ANDROID.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · 日本語 · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 せず、復元用のスクリプトも用意されています。
 
 この文書では共通の機能と使い方を紹介します。機種、地域、ファームウェアによってアプリの構成や制限は異なるため、
-まずお使いのテレビと照らし合わせてください。変更があった場合は[英語版 README](README.md) が正となります。
+まずお使いのテレビと照らし合わせてください。変更があった場合は[英語版 README](ANDROID.md) が正となります。
 機種ごとの記録は[機種リスト](examples/README.md)にあります。
 
 **Samsung、LG、Roku など Android 以外のテレビをお使いですか？** CleanYourTV は動きませんが、リモコンで
@@ -342,13 +342,13 @@ TV_HOST=192.168.1.50 tools/restore.sh "examples/your-model/debloat.txt" com.goog
 
 はい。ツールが使う TCP 経由の ADB 接続（デフォルトはポート 5555）は暗号化されておらず、ファームウェアによっては許可すら
 求められません。作業が終わったら USB デバッグとネットワーク / ADB デバッグをオフにし、付与したデバッグの許可を取り消して、
-[英語版 README の手順](README.md#questions-people-ask)に従ってポートが閉じていることを確認してください。
+[英語版 README の手順](ANDROID.md#questions-people-ask)に従ってポートが閉じていることを確認してください。
 
 **プライベート DNS や AirPlay には対応していますか？**
 
 プライベート DNS は一部のバージョンの Android システムの機能で、ランチャーの広告ブロック機能ではなく、動画内のすべての広告を
 ブロックできるわけでもありません。AirPlay はランチャーには含まれておらず、別途インストールと設定が必要です。その他の選択肢は
-[英語版のよくある質問](README.md#questions-people-ask)を参照してください。
+[英語版のよくある質問](ANDROID.md#questions-people-ask)を参照してください。
 
 **ビルド済みの APK はありますか？**
 
@@ -366,7 +366,7 @@ TV_HOST=192.168.1.50 tools/restore.sh "examples/your-model/debloat.txt" com.goog
 ## 連絡先とセキュリティの報告
 
 テレビの使い方に関する質問は [GitHub Discussions](https://github.com/Gathin23/cleanyourtv/discussions) でどうぞ。
-取材や提携については[英語版の連絡先](README.md#contact)を参照してください。セキュリティの脆弱性は、リポジトリの
+取材や提携については[英語版の連絡先](ANDROID.md#contact)を参照してください。セキュリティの脆弱性は、リポジトリの
 [Security ページ](https://github.com/Gathin23/cleanyourtv/security)から非公開で報告してください。[`SECURITY.md`](SECURITY.md) を参照してください。
 
 ## ライセンス

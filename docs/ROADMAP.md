@@ -1,6 +1,6 @@
 # Entwicklungsphasen
 
-Jeder Übergang braucht ausdrückliche Nutzerfreigabe. Die Reihenfolge schützt das Gerät und reduziert den Umfang des ersten funktionsfähigen Werkzeugs.
+Jeder Phasenbeginn und jede reale Geräteverbindung braucht eine eigene ausdrückliche Nutzerfreigabe. Die Reihenfolge schützt das Gerät und reduziert den Umfang des ersten funktionsfähigen Werkzeugs.
 
 | Phase | Ergebnis und Abnahme |
 | --- | --- |

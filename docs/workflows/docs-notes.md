@@ -10,7 +10,7 @@
   themselves go to the maintainer.
 - Which of those two it is follows from the set, not from the note: a unit whose product code matches an
   `examples/` folder already here and the same build (a second unit, a re-badge or a sibling size) is a second
-  unit of that set, and its notes go into that folder's `README.md` as their own section - or into a second
+  unit of that set, and its notes go into that folder's `ANDROID.md` as their own section - or into a second
   `debloat` list beside the first, the shape `docs/workflows/tv-list.md` step 1 describes - rather than a page
   of their own under `docs/devices/`; a different retail model, region or firmware line can be its own folder.
   A page under `docs/devices/` is for a set with no tested list yet, or for notes about the unit a folder
@@ -22,7 +22,7 @@
   says its model has no list, so once the list lands the link moves into the row, where
   `index_notes_with_their_own_list` wants it.
 - A new page under `docs/`, in a folder of its own too, is linked from a page a reader comes through:
-  `CONTRIBUTING.md`, `README.md`, `AGENTS.md`, or a page in `docs/` that is already linked.
+  `CONTRIBUTING.md`, `ANDROID.md`, `AGENTS.md`, or a page in `docs/` that is already linked.
   `tests/test_docs_pages_reachable.py` walks every page below `docs/` and fails on one nothing links to
   (`pages under docs/ that nothing links to: docs/<the new page>.md`); a path inside a code block is an
   example, not a link. That is how `docs/DOS-AND-DONTS.md` was found, a page whose own rule is "no
@@ -56,7 +56,7 @@
   theme, add-on or tool its row where the others are.
 
 Then run the tests with the checkout's venv: `tools/venv/bin/python -m unittest discover -s tests -v`.
-[`README.md`'s by-hand block](../../README.md) builds it, and it is where `tools/requirements.txt` puts the
+[`ANDROID.md`'s by-hand block](../../ANDROID.md) builds it, and it is where `tools/requirements.txt` puts the
 `adb_shell` the suite imports - under the system `python3` those checks skip and the run still says OK. The
 picture, card and wallpaper checks need Pillow as well: `tools/requirements-perf.txt` adds it, and without it
 they are reported as skips, not failures.

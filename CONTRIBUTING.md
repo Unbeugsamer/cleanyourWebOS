@@ -1,8 +1,10 @@
+> Dieser Leitfaden gilt für das Android-Original. Für den LG-webOS-Port gelten die [Arbeitsregeln](AGENTS.md).
+
 # Contributing
 
 Thanks for helping more TVs lose their ads. Three kinds of contributions are especially welcome.
 
-Working with a coding agent? Point it at [`AGENTS.md`](AGENTS.md): the same rules, written for agents.
+Working with a coding agent? Point it at [`ANDROID-AGENTS.md`](ANDROID-AGENTS.md): the same rules, written for agents.
 
 The reasons a pull request most often came back for changes or was closed, one example for each, are
 in [`docs/DOS-AND-DONTS.md`](docs/DOS-AND-DONTS.md). It is the short list of mistakes to skip, and it

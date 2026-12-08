@@ -36,7 +36,7 @@ from test_drift_check import (  # noqa: E402  (the simulated TV check.py already
     FAKE_TV, NO_CMD, home_process)
 
 ROOT = Path(__file__).resolve().parents[1]
-README = ROOT / "README.md"
+README = ROOT / "ANDROID.md"
 GUIDE = ROOT / "docs" / "firmware-updates.md"
 JOB = "## Exit codes, and a weekly job"
 CHECK = ROOT / "tools" / "check.py"
